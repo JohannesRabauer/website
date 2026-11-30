@@ -92,6 +92,8 @@
     const tpl = document.getElementById(`door-tpl-${n}`);
     if (!tpl) return;
     body.replaceChildren(tpl.content.cloneNode(true));
+    // "Play first": fill the door's experiment, fresh on every opening (src/experiments.js).
+    body.querySelectorAll('[data-exp]').forEach((el) => window.AdventExp?.mount(el, +el.dataset.exp));
     lastTrigger = trigger || null;
     if (!dialog.open) dialog.showModal();
     paper.scrollTop = 0; // the dialog is reused: always start at the top of the new door
