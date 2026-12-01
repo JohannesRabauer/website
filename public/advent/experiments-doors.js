@@ -31,3 +31,47 @@ AdventExp.add(1, {
     show(0);
   },
 });
+
+AdventExp.add(2, {
+  title: 'Every unasked question becomes a guess',
+  lead: 'Marketing wants discount codes and wrote a vague ticket. Where the ticket is unclear, the Wichtel has to guess. Tick the questions you ask Marketing first, then let the Wichtel build the feature ten times.',
+  guess: 'If you ask none of the five questions, how many of the ten builds match what Marketing meant?',
+  html: `<div class="x-box x-mono" style="margin-bottom:.4rem">SHOP-142: Discount codes for Christmas<br>We want discount codes like XMAS10 in the checkout. Customers should get the discount on everything, but maybe not on the deals? Newsletter subscribers get their own code. It should also work with the loyalty thing.</div>
+<div class="x-lab">Questions you can ask first. In brackets: what Marketing would answer (set for this demo). A build matches when all five come out as in brackets.</div>
+<div class="x-q"></div>
+<div class="x-row" style="margin-top:.6rem"><button type="button" class="x-go x-run">Let the Wichtel build 10 times</button><span class="x-score x-sc"></span></div>
+<div class="x-legend"><span><span class="x-tag good">asked</span> you asked, so it is right</span><span><span class="x-tag luck">lucky</span> guessed right</span><span><span class="x-tag bad">wrong</span> guessed wrong</span></div>
+<div class="x-o x-wrap"><p class="x-wait">Press the button to build.</p></div>`,
+  init(r, { $, R, chks, ans }) {
+    const Q = [
+      ['Deals', 'Do codes work on deals?', ['not on deals', 'on deals too']],
+      ['Newsletter', 'Is the newsletter code a separate code?', ['separate code', 'same code']],
+      ['Loyalty', 'Does it stack with loyalty points?', ['no stacking', 'stacks']],
+      ['Uses', 'One use per customer?', ['once each', 'unlimited']],
+      ['End', 'When does it stop?', ['ends Dec 24', 'no end date']],
+    ];
+    let ask = [];
+    const reset = () => { $('.x-o', r).innerHTML = '<p class="x-wait">Press the button to build.</p>'; $('.x-sc', r).textContent = ''; ans(r); };
+    chks($('.x-q', r), Q.map((q) => `${q[1]} <span class="x-mute">(${q[2][0]})</span>`), ask, (a) => { ask = a; reset(); });
+    $('.x-run', r).onclick = () => {
+      let ok = 0;
+      let rows = '';
+      for (let i = 0; i < 10; i++) {
+        let good = true;
+        rows += `<tr><td class="x-mono">${i + 1}</td>`;
+        Q.forEach((q, j) => {
+          const asked = ask.includes(j);
+          const right = asked || R() < 0.5;
+          if (!right) good = false;
+          rows += `<td><span class="x-tag ${asked ? 'good' : right ? 'luck' : 'bad'}">${q[2][right ? 0 : 1]}</span></td>`;
+        });
+        rows += '</tr>';
+        if (good) ok++;
+      }
+      $('.x-o', r).innerHTML = `<table class="x-table"><thead><tr><th>Build</th>${Q.map((q) => `<th>${q[0]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+      $('.x-sc', r).textContent = `${ok} of 10 match what Marketing meant`;
+      const u = 5 - ask.length;
+      ans(r, u ? `Each unasked question is a coin flip. With ${u} unasked, a build matches only by luck, about 1 in ${2 ** u}. Ask all five and all ten match. That is what the grilling skill in this door does: it asks before the Wichtel builds.` : 'You asked everything, so nothing was left to guess: 10 of 10.');
+    };
+  },
+});
