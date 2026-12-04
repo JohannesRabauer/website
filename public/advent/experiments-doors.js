@@ -75,3 +75,60 @@ AdventExp.add(2, {
     };
   },
 });
+
+AdventExp.add(5, {
+  title: 'Spot the problems yourself',
+  lead: 'This is the order form from this door, for the Christmas market stand. It works. Click everything that looks wrong to you, then run the design checklist that the door installs as a skill. Some parts are fine, and marking them counts against you. It is a picture of the form; the real one is in the door.',
+  guess: 'How many problems can you find just by looking? The checklist finds five.',
+  html: `<div class="x-row" style="align-items:flex-start;gap:1rem"><div class="x-paper x-f"></div><div style="font-size:.85rem;color:var(--x-mute);max-width:120px"><div style="width:44px;height:44px;border:1px dashed var(--x-mute);border-radius:6px;margin-bottom:4px"></div>44 px: about the smallest a finger hits reliably.</div></div>
+<div class="x-row" style="margin:.75rem 0"><button type="button" class="x-go x-run">Run the checklist</button><button type="button" class="x-reset">Start over</button><span class="x-score x-sc"></span></div>
+<div class="x-legend"><span>Blue dashed: you marked it</span><span>Red outline: the checklist flags it (your blue fill stays)</span><span>Green dashed: you marked it, but it is fine</span></div>
+<div class="x-o"></div>
+<p class="x-note">Colours and sizes are the ones in the door's stylesheet. Measured in a browser, 7 of the form's 13 text colours are below 4.5 : 1.</p>`,
+  init(r, { $, $$, ans }) {
+    const P = {
+      1: ['Contrast of the text', 'The prices, the subtitle and the "Your treats" heading are pale on white, between 1.9 : 1 and 2.3 : 1. Text needs at least 4.5 : 1.'],
+      2: ['Contrast of the main button', '"Send order" is pale yellow on pale gold, 1.3 : 1. The most important button is the hardest to read.'],
+      3: ['Touch target', 'The − and + buttons are 22 px, the gift wrap box 12 px. Compare with the 44 px square.'],
+      4: ['Labels', 'Name and phone have only grey hint text inside the field. Once you type, nothing says which field is which.'],
+    };
+    const q = '<span style="display:inline-flex;align-items:center;gap:2px"><span style="width:22px;height:22px;line-height:22px;text-align:center;background:#eee;color:#999;border-radius:3px">−</span><span style="width:20px;text-align:center">0</span><span style="width:22px;height:22px;line-height:22px;text-align:center;background:#eee;color:#999;border-radius:3px">+</span></span>';
+    const item = (n, p) => `<div style="display:flex;align-items:center;gap:6px;margin:4px 0"><span style="flex:1">${n}</span><span class="x-z" data-p="1" style="color:#bbb;font-size:12px">${p}</span><span class="x-z" data-p="3">${q}</span></div>`;
+    $('.x-f', r).innerHTML = '<div class="x-z" data-p="0" style="font-size:22px;color:#b23a3a;display:inline-block">Order at the market</div><br><span class="x-z" data-p="1" style="color:#b9b0a2;font-size:12px;display:inline-block;margin-bottom:8px">Pick up at the stand by the fountain.</span>'
+      + '<div><span class="x-z" data-p="1" style="font-size:15px;color:#c9a227;display:inline-block;margin:6px 0">Your treats</span></div>'
+      + item('Mulled wine', '3.50') + item('Roasted almonds', '4.20') + item('Gingerbread heart', '2.80')
+      + '<div class="x-z" data-p="0" style="font-weight:bold;margin:8px 0;display:inline-block">Total: 0.00</div>'
+      + '<div class="x-z" data-p="4" style="margin:4px 0"><div style="border:1px solid #e6e6e6;border-radius:3px;padding:4px;font-size:13px;color:#ccc;margin-bottom:4px">Your name</div><div style="border:1px solid #e6e6e6;border-radius:3px;padding:4px;font-size:13px;color:#ccc">Phone (optional)</div></div>'
+      + '<div class="x-z" data-p="3" style="font-size:12px;color:#999;margin:6px 0;display:inline-block"><span style="display:inline-block;width:12px;height:12px;border:1px solid #999;border-radius:2px;vertical-align:-1px;margin-right:4px"></span>Gift wrap</div>'
+      + '<div class="x-z" data-p="2"><div style="text-align:center;background:#e8d9a8;color:#fff6d6;padding:8px;border-radius:4px">Send order</div></div>';
+    const Z = $$('.x-z', r);
+    const clear = () => { Z.forEach((z) => z.classList.remove('r', 'ok')); $('.x-o', r).innerHTML = ''; $('.x-sc', r).textContent = ''; ans(r); };
+    Z.forEach((z) => {
+      z.tabIndex = 0;
+      z.setAttribute('role', 'button');
+      z.setAttribute('aria-pressed', 'false');
+      const toggle = () => { z.classList.toggle('m'); z.setAttribute('aria-pressed', String(z.classList.contains('m'))); clear(); };
+      z.onclick = toggle;
+      z.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+    });
+    $('.x-run', r).onclick = () => {
+      let found = 0;
+      let fine = 0;
+      Z.forEach((z) => {
+        if (z.dataset.p !== '0') z.classList.add('r');
+        else if (z.classList.contains('m')) { fine++; z.classList.add('ok'); }
+      });
+      let rows = '';
+      for (const k of Object.keys(P)) {
+        const seen = Z.some((z) => z.dataset.p === k && z.classList.contains('m'));
+        if (seen) found++;
+        rows += `<tr><td><span class="x-tag ${seen ? 'good' : 'bad'}">${seen ? 'you saw it' : 'missed'}</span></td><td><b>${P[k][0]}.</b> ${P[k][1]}</td></tr>`;
+      }
+      rows += '<tr><td><span class="x-tag warn">not visible</span></td><td><b>Keyboard.</b> You cannot reach the − and + buttons or "Send order" with the Tab key, and they show no focus ring. Nobody notices that by looking at the page.</td></tr>';
+      $('.x-o', r).innerHTML = `<table class="x-table"><tbody>${rows}</tbody></table>`;
+      $('.x-sc', r).textContent = `You found ${found} of 4 kinds you can see.${fine ? ` ${fine} of your marks ${fine > 1 ? 'were' : 'was'} fine.` : ''}`;
+      ans(r, `${found < 4 ? `Your eyes found ${found} of 4.` : 'You found all four you can see.'} The checklist finds all five every time, including the keyboard problem that no screenshot shows.`);
+    };
+    $('.x-reset', r).onclick = () => { Z.forEach((z) => { z.classList.remove('m'); z.setAttribute('aria-pressed', 'false'); }); clear(); };
+  },
+});
