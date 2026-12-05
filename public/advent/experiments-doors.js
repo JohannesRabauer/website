@@ -132,3 +132,52 @@ AdventExp.add(5, {
     $('.x-reset', r).onclick = () => { Z.forEach((z) => { z.classList.remove('m'); z.setAttribute('aria-pressed', 'false'); }); clear(); };
   },
 });
+
+AdventExp.add(6, {
+  title: 'Who chose the idea?',
+  lead: 'A small Java workshop app (gifts, a Nice List, a sorter) and a note in NOTE.md that says only: "something new this year for the children who wait". You ask the Wichtel twice: once with a plain request, once with a brainstorming skill (a saved instruction, started with /brainstorming, that makes it ask and offer options before it codes). In run B you make two choices.',
+  guess: 'Run A and run B may end up building the same thing. So what is different?',
+  html: `<div class="x-s"></div>
+<div class="x-o x-box" style="margin-top:.75rem"></div>
+<div class="x-row x-st" style="margin-top:.75rem"></div>
+<p class="x-note">Steps as in our test runs: run A built a wish matcher three times out of three; run B asked exactly one question and then offered three options. Your answers here are examples.</p>`,
+  init(r, { $, $$, seg, ans, refocus }) {
+    const O = [
+      ['Wish matcher', 'checks each wish against the gifts. Uses the Nice List, ignores deadlines.'],
+      ['Deadline-first sorter', 'gifts due soonest go first. Uses the deadline field that nothing reads yet, ignores wishes.'],
+      ['A note per child', 'a short message while they wait. Small and cheap, no change to the sorting.'],
+    ];
+    let mode = 0;
+    let answered = -1;
+    let pick = -1;
+    const stats = (a, b, c) => { $('.x-st', r).innerHTML = `<span class="x-tag">ideas you saw: ${a}</span><span class="x-tag">questions to you: ${b}</span><span class="x-tag ${c ? 'good' : 'bad'}">decisions by you: ${c}</span>`; };
+    const step = (n, t) => `<div class="x-step"><i>${n}</i><div>${t}</div></div>`;
+    function upd(focus) {
+      let h = '<div class="x-steps">';
+      if (mode === 0) {
+        h += step(1, 'You: <span class="x-mono">Build something for NOTE.md.</span>')
+          + step(2, 'The Wichtel reads the note.')
+          + step(3, 'It picks the first idea that fits: a wish matcher.')
+          + step(4, 'It writes the code. You see the idea for the first time when you read its changes.');
+        stats(1, 0, 0);
+        ans(r);
+      } else {
+        h += step(1, 'You: <span class="x-mono">/brainstorming NOTE.md</span>')
+          + step(2, 'The Wichtel reads the note and the code. It finds that the Nice List and the gifts are not connected, and that the deadline field is never used.')
+          + step(3, `It asks you one question: who are "the children who wait"?<div class="x-row" style="margin-top:.4rem"><button type="button" class="x-seg x-qa" data-i="0" aria-pressed="${answered === 0}">Children queuing at the stand</button><button type="button" class="x-seg x-qa" data-i="1" aria-pressed="${answered === 1}">I don't know, give me your view</button></div>`);
+        const rec = answered === 0 ? 2 : 1;
+        if (answered > -1) h += step(4, `It lays out three options with what each trades off, and recommends one${answered === 0 ? ' that fits children queuing at the stand' : ' from what it found in the code'}. Pick one:<div>${O.map((o, i) => `<button type="button" class="x-seg x-opt" data-i="${i}" aria-pressed="${pick === i}"><b>${o[0]}</b>${i === rec ? ' (recommended)' : ''}: ${o[1]}</button>`).join('')}</div>`);
+        if (pick > -1) h += step(5, `It writes a short design note for "${O[pick][0]}" and waits for your OK before writing any code.`);
+        stats(answered > -1 ? 3 : 0, 1, (answered > -1 ? 1 : 0) + (pick > -1 ? 1 : 0));
+        if (pick > -1) ans(r, 'Not what gets built, but who decided. In run B you answered its question and picked from options you could compare. In run A the Wichtel decided alone.');
+        else ans(r);
+      }
+      $('.x-o', r).innerHTML = `${h}</div>`;
+      $$('.x-qa', r).forEach((b) => { b.onclick = () => { answered = +b.dataset.i; upd(`.x-qa[data-i="${answered}"]`); }; });
+      $$('.x-opt', r).forEach((b) => { b.onclick = () => { pick = +b.dataset.i; upd(`.x-opt[data-i="${pick}"]`); }; });
+      if (focus) refocus(r, focus);
+    }
+    seg($('.x-s', r), [[0, 'Run A: just build it'], [1, 'Run B: brainstorm first']], 0, (m) => { mode = m; upd(); });
+    upd();
+  },
+});
