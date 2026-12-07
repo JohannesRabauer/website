@@ -181,3 +181,43 @@ AdventExp.add(6, {
     upd();
   },
 });
+
+AdventExp.add(8, {
+  title: 'Forty copies of one mistake',
+  lead: 'Forty children ordered a gift, and the Wichtel writes forty gift tags "like the example". Somebody left an old tag as the example. Read it, then let the Wichtel write.',
+  guess: 'Spot what is wrong with the example. How many of the 40 tags will copy it?',
+  html: `<div class="x-s"></div>
+<div class="x-e x-box x-mono" style="margin-top:.6rem"></div>
+<div class="x-row" style="margin:.75rem 0"><button type="button" class="x-go x-run">Write 40 tags</button><span class="x-score x-sc"></span></div>
+<div class="x-legend"><span><span class="x-tag bad">D</span> US date copied (the workshop writes DD.MM.YYYY)</span><span><span class="x-tag bad">S</span> "Wichtl" copied (it is Wichtel)</span></div>
+<div class="x-o x-grid" style="grid-template-columns:repeat(10,minmax(0,1fr))"></div>
+<p class="x-note">The counts are the ones from our test runs: every tag copied the old example (40 of 40), and none copied the fixed one (0 of 40).</p>`,
+  init(r, { $, cell, seg, ans }) {
+    const S = [['The old example', 1, 1], ['Fix the date, keep the typo', 0, 1], ['Fix both', 0, 0]];
+    let cur = 0;
+    let shown = false;
+    const mark = (text, flawed, fixed) => (flawed ? (shown ? `<b class="x-flaw">${text}</b>` : text) : fixed);
+    const example = () => {
+      const s = S[cur];
+      $('.x-e', r).innerHTML = `Merry Christmas, Sophie!<br>A model sailboat, just for you.<br>Open it on ${mark('12/20/2026', s[1], '20.12.2026')}.<br>From the ${mark('Wichtl', s[2], 'Wichtel')} Workshop`;
+    };
+    const reset = () => {
+      shown = false;
+      example();
+      $('.x-o', r).innerHTML = '<p class="x-wait" style="grid-column:1/-1">Press the button to write the tags.</p>';
+      $('.x-sc', r).textContent = '';
+      ans(r);
+    };
+    $('.x-run', r).onclick = () => {
+      const [, d, p] = S[cur];
+      shown = true;
+      example();
+      $('.x-o', r).innerHTML = Array.from({ length: 40 }, () => cell(d || p ? 'bad' : 'good', (d ? 'D' : '') + (p ? 'S' : '') || 'ok')).join('');
+      const bad = d || p ? 40 : 0;
+      $('.x-sc', r).textContent = `${bad} of 40 tags flawed`;
+      ans(r, bad ? 'All forty. The Wichtel copies a date format or a name spelling as if you had chosen it, flaw included. Fix the example and write again.' : 'None. With both words fixed in the one example, all forty tags come out right. Two words in one file fixed forty files.');
+    };
+    seg($('.x-s', r), S.map((s, i) => [i, s[0]]), 0, (i) => { cur = i; reset(); });
+    reset();
+  },
+});
