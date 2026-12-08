@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/advent/">
-<!--meta-->
-<title>AI Advent Calendar 2026 · The Christkind's workshop</title>
-<meta name="description" content="24 doors, 1 to 24 December. Each door is one small AI lesson for developers, set in a winter workshop with a very eager Wichtel.">
-<meta property="og:title" content="AI Advent Calendar 2026">
-<meta property="og:description" content="24 small AI lessons for developers. One door a day, 1 to 24 December.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://rabauer.dev/advent/">
-<meta property="og:image" content="https://rabauer.dev/advent/img/og-site.jpg">
+<title>Door 9: Handoff, then a fresh session · AI Advent Calendar 2026</title>
+<meta name="description" content="The Wichtel spent all afternoon with the sleigh crew on the manifest, and they settled three things: what to call it, how to load it, and what to do with the Sledge. Then the Wichtel went home. The next morning a fresh Wichtel opens the ticket and does everything the sensible way, which is to say, wrong. Unless someone left a note.">
+<meta property="og:title" content="Door 9: Handoff, then a fresh session">
+<meta property="og:description" content="The Wichtel spent all afternoon with the sleigh crew on the manifest, and they settled three things: what to call it, how to load it, and what to do with the Sledge. Then the Wichtel went home. The next morning a fresh Wichtel opens the ticket and does everything the sensible way, which is to say, wrong. Unless someone left a note.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rabauer.dev/advent-9/">
+<meta property="og:image" content="https://rabauer.dev/advent/img/doors/door-09-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://rabauer.dev/advent/">
-<!--/meta-->
+<meta property="og:image:alt" content="Night in the workshop: the Wichtel (pine-green pointy hat, cream beard, wood-brown apron), wearing a knitted scarf and holding a small lantern, ready to go home, pins one small folded note to the edge of a workbench. On the bench lie a half-packed sack, a small wooden rocking horse and a little wooden sledge set apart from the sack. A crescent moon shows through a gap at the side. Only the Wichtel.">
+<link rel="canonical" href="https://rabauer.dev/advent-9/">
 <meta name="theme-color" content="#0f1a2e">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,7 +22,7 @@
 <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body data-start-door="9">
 <a class="skip" href="#doors">Skip to the doors</a>
 <a class="presenter" href="https://xdev.software" rel="noopener"><img src="img/xdev-logo.svg" width="120" height="13" alt="XDEV Software"><span>presents</span></a>
 <div class="toolbar" role="group" aria-label="Page settings">
@@ -43,7 +42,7 @@
     <p class="kicker">AI Advent Calendar 2026</p>
     <h1 id="hero-h">The Christkind's <span>Workshop</span></h1>
     <p class="lede">24 doors, 1 to 24 December. Each one is a small AI lesson for developers, and a page of a winter story.</p>
-    <p class="countdown" data-next="2026-12-08T23:00:00.000Z" data-door="9"><span class="cd-label">Door 9 opens in</span> <span class="cd-time" aria-live="off">9 Dec</span></p>
+    <p class="countdown" data-next="2026-12-09T23:00:00.000Z" data-door="10"><span class="cd-label">Door 10 opens in</span> <span class="cd-time" aria-live="off">10 Dec</span></p>
     <p><a class="btn" href="#doors">To the calendar wall</a> <a class="btn btn-ghost" href="#chime">Read the story</a></p>
   </div>
   <button type="button" class="egg-santa" id="egg-santa" aria-label="Someone is wandering around in the snow"><img class="art art-lost-santa " src="img/lost-santa-900.webp" srcset="img/lost-santa-480.webp 480w, img/lost-santa-900.webp 900w" sizes="120px" width="900" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async"></button>
@@ -81,9 +80,9 @@
   <div class="wrap">
     <p class="kicker">The calendar wall</p>
     <h2 id="doors-h">24 doors</h2>
-    <p class="lede">8 of 24 doors are open. Every door stands on its own: pick any, in any order.</p>
-    <p class="countdown" data-next="2026-12-08T23:00:00.000Z" data-door="9"><span class="cd-label">Door 9 opens in</span> <span class="cd-time" aria-live="off">9 Dec</span></p>
-    <div class="wall"><ol class="doors" aria-label="The 24 doors, shuffled as on a real advent calendar"><li class="door door-05 week-1 is-open"><button type="button" class="door-btn" data-door="5" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-05-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">5</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 21h32v22H8zM6 14h36v8H6z"/><path d="M22 14h4v29h-4z" fill="#f6b54a"/><path d="M24 14c-6-9-14-3-8 0zM24 14c6-9 14-3 8 0z" fill="none" stroke="#f6b54a" stroke-width="3"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 5: Design review skill</span></button></li><li class="door door-12 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">12</span><span class="sr-only">Door 12, opens 12 Dec.</span><p class="door-teaser">One recipe, forty files.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>12 Dec</span></div></li><li class="door door-07 week-1 is-open"><button type="button" class="door-btn" data-door="7" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-07-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">7</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L36 20h-7l11 14H27v10h-6V34H8l11-14h-7z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 7: Party mode</span></button></li><li class="door door-06 week-1 is-open"><button type="button" class="door-btn" data-door="6" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-06-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">6</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.6 12.2 13.4 1.5-10 9 2.8 13.1L24 33l-11.8 6.8 2.8-13.1-10-9 13.4-1.5z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 6: Brainstorm first</span></button></li><li class="door door-22 week-4 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">22</span><span class="sr-only">Door 22, opens 22 Dec.</span><p class="door-teaser">The right Wichtel for the job.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>22 Dec</span></div></li><li class="door door-20 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">20</span><span class="sr-only">Door 20, opens 20 Dec.</span><p class="door-teaser">Three questions before you merge.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>20 Dec</span></div></li><li class="door door-03 week-1 is-open"><button type="button" class="door-btn" data-door="3" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-03-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">3</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a3 3 0 0 1 3 3v1.4C32.5 11 36 16 36 22v8l4 5v2H8v-2l4-5v-8c0-6 3.5-11 9-12.6V8a3 3 0 0 1 3-3zM20 40h8a4 4 0 0 1-8 0z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 3: Talk, don&#39;t type</span></button></li><li class="door door-09 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">9</span><span class="sr-only">Door 9, opens 9 Dec.</span><p class="door-teaser">Three decisions, one night&#39;s sleep, no note.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>9 Dec</span></div></li><li class="door door-02 week-1 is-open"><button type="button" class="door-btn" data-door="2" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-02-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">2</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19M18 9l6 5 6-5M18 39l6-5 6 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 2: Grill me</span></button></li><li class="door door-01 week-1 is-open"><button type="button" class="door-btn" data-door="1" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-01-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">1</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L36 20h-7l11 14H27v10h-6V34H8l11-14h-7z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 1: Semantic anchors</span></button></li><li class="door door-19 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">19</span><span class="sr-only">Door 19, opens 19 Dec.</span><p class="door-teaser">No cloud. No keys. No problem?</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>19 Dec</span></div></li><li class="door door-18 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">18</span><span class="sr-only">Door 18, opens 18 Dec.</span><p class="door-teaser">Three suspects.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>18 Dec</span></div></li><li class="door door-10 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">10</span><span class="sr-only">Door 10, opens 10 Dec.</span><p class="door-teaser">Teach it once.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>10 Dec</span></div></li><li class="door door-15 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">15</span><span class="sr-only">Door 15, opens 15 Dec.</span><p class="door-teaser">Read the whole thing first.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>15 Dec</span></div></li><li class="door door-13 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">13</span><span class="sr-only">Door 13, opens 13 Dec.</span><p class="door-teaser">Green. Too green.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>13 Dec</span></div></li><li class="door door-16 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">16</span><span class="sr-only">Door 16, opens 16 Dec.</span><p class="door-teaser">&quot;Done,&quot; it says.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>16 Dec</span></div></li><li class="door door-14 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">14</span><span class="sr-only">Door 14, opens 14 Dec.</span><p class="door-teaser">It stopped too early. Or never.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>14 Dec</span></div></li><li class="door door-08 week-2 is-open"><button type="button" class="door-btn" data-door="8" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-08-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">8</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19M18 9l6 5 6-5M18 39l6-5 6 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 8: Show one example</span></button></li><li class="door door-23 week-4 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">23</span><span class="sr-only">Door 23, opens 23 Dec.</span><p class="door-teaser">Three tries, one winner.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>23 Dec</span></div></li><li class="door door-21 week-4 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">21</span><span class="sr-only">Door 21, opens 21 Dec.</span><p class="door-teaser">Twenty letters, no clicks.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>21 Dec</span></div></li><li class="door door-24 week-4 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">24</span><span class="sr-only">Door 24, opens 24 Dec.</span><p class="door-teaser">Listen for the bell.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>24 Dec</span></div></li><li class="door door-17 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">17</span><span class="sr-only">Door 17, opens 17 Dec.</span><p class="door-teaser">One key, one room.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>17 Dec</span></div></li><li class="door door-11 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">11</span><span class="sr-only">Door 11, opens 11 Dec.</span><p class="door-teaser">Confident, and wrong.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>11 Dec</span></div></li><li class="door door-04 week-1 is-open"><button type="button" class="door-btn" data-door="4" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-04-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">4</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="13" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="5.2 1.6"/><circle cx="24" cy="12.5" r="3.4" fill="#f6b54a"/><circle cx="13.4" cy="31" r="3.2" fill="#f6b54a"/><circle cx="34.6" cy="31" r="3.2" fill="#f6b54a"/><path d="M24 40l-6 6 6-2.5 6 2.5z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 4: Premortem</span></button></li></ol></div>
+    <p class="lede">9 of 24 doors are open. Every door stands on its own: pick any, in any order.</p>
+    <p class="countdown" data-next="2026-12-09T23:00:00.000Z" data-door="10"><span class="cd-label">Door 10 opens in</span> <span class="cd-time" aria-live="off">10 Dec</span></p>
+    <div class="wall"><ol class="doors" aria-label="The 24 doors, shuffled as on a real advent calendar"><li class="door door-05 week-1 is-open"><button type="button" class="door-btn" data-door="5" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-05-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">5</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 21h32v22H8zM6 14h36v8H6z"/><path d="M22 14h4v29h-4z" fill="#f6b54a"/><path d="M24 14c-6-9-14-3-8 0zM24 14c6-9 14-3 8 0z" fill="none" stroke="#f6b54a" stroke-width="3"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 5: Design review skill</span></button></li><li class="door door-12 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">12</span><span class="sr-only">Door 12, opens 12 Dec.</span><p class="door-teaser">One recipe, forty files.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>12 Dec</span></div></li><li class="door door-07 week-1 is-open"><button type="button" class="door-btn" data-door="7" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-07-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">7</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L36 20h-7l11 14H27v10h-6V34H8l11-14h-7z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 7: Party mode</span></button></li><li class="door door-06 week-1 is-open"><button type="button" class="door-btn" data-door="6" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-06-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">6</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.6 12.2 13.4 1.5-10 9 2.8 13.1L24 33l-11.8 6.8 2.8-13.1-10-9 13.4-1.5z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 6: Brainstorm first</span></button></li><li class="door door-22 week-4 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">22</span><span class="sr-only">Door 22, opens 22 Dec.</span><p class="door-teaser">The right Wichtel for the job.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>22 Dec</span></div></li><li class="door door-20 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">20</span><span class="sr-only">Door 20, opens 20 Dec.</span><p class="door-teaser">Three questions before you merge.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>20 Dec</span></div></li><li class="door door-03 week-1 is-open"><button type="button" class="door-btn" data-door="3" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-03-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">3</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a3 3 0 0 1 3 3v1.4C32.5 11 36 16 36 22v8l4 5v2H8v-2l4-5v-8c0-6 3.5-11 9-12.6V8a3 3 0 0 1 3-3zM20 40h8a4 4 0 0 1-8 0z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 3: Talk, don&#39;t type</span></button></li><li class="door door-09 week-2 is-open"><button type="button" class="door-btn" data-door="9" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-09-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">9</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a3 3 0 0 1 3 3v1.4C32.5 11 36 16 36 22v8l4 5v2H8v-2l4-5v-8c0-6 3.5-11 9-12.6V8a3 3 0 0 1 3-3zM20 40h8a4 4 0 0 1-8 0z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 9: Handoff, then a fresh session</span></button></li><li class="door door-02 week-1 is-open"><button type="button" class="door-btn" data-door="2" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-02-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">2</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19M18 9l6 5 6-5M18 39l6-5 6 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 2: Grill me</span></button></li><li class="door door-01 week-1 is-open"><button type="button" class="door-btn" data-door="1" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-01-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">1</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L36 20h-7l11 14H27v10h-6V34H8l11-14h-7z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 1: Semantic anchors</span></button></li><li class="door door-19 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">19</span><span class="sr-only">Door 19, opens 19 Dec.</span><p class="door-teaser">No cloud. No keys. No problem?</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>19 Dec</span></div></li><li class="door door-18 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">18</span><span class="sr-only">Door 18, opens 18 Dec.</span><p class="door-teaser">Three suspects.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>18 Dec</span></div></li><li class="door door-10 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">10</span><span class="sr-only">Door 10, opens 10 Dec.</span><p class="door-teaser">Teach it once.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>10 Dec</span></div></li><li class="door door-15 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">15</span><span class="sr-only">Door 15, opens 15 Dec.</span><p class="door-teaser">Read the whole thing first.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>15 Dec</span></div></li><li class="door door-13 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">13</span><span class="sr-only">Door 13, opens 13 Dec.</span><p class="door-teaser">Green. Too green.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>13 Dec</span></div></li><li class="door door-16 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">16</span><span class="sr-only">Door 16, opens 16 Dec.</span><p class="door-teaser">&quot;Done,&quot; it says.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>16 Dec</span></div></li><li class="door door-14 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">14</span><span class="sr-only">Door 14, opens 14 Dec.</span><p class="door-teaser">It stopped too early. Or never.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>14 Dec</span></div></li><li class="door door-08 week-2 is-open"><button type="button" class="door-btn" data-door="8" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-08-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">8</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19M18 9l6 5 6-5M18 39l6-5 6 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 8: Show one example</span></button></li><li class="door door-23 week-4 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">23</span><span class="sr-only">Door 23, opens 23 Dec.</span><p class="door-teaser">Three tries, one winner.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>23 Dec</span></div></li><li class="door door-21 week-4 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">21</span><span class="sr-only">Door 21, opens 21 Dec.</span><p class="door-teaser">Twenty letters, no clicks.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>21 Dec</span></div></li><li class="door door-24 week-4 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">24</span><span class="sr-only">Door 24, opens 24 Dec.</span><p class="door-teaser">Listen for the bell.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>24 Dec</span></div></li><li class="door door-17 week-3 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">17</span><span class="sr-only">Door 17, opens 17 Dec.</span><p class="door-teaser">One key, one room.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>17 Dec</span></div></li><li class="door door-11 week-2 is-locked"><div class="door-face"><span class="door-num" aria-hidden="true">11</span><span class="sr-only">Door 11, opens 11 Dec.</span><p class="door-teaser">Confident, and wrong.</p><span class="door-date" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>11 Dec</span></div></li><li class="door door-04 week-1 is-open"><button type="button" class="door-btn" data-door="4" aria-haspopup="dialog"><span class="door-light" aria-hidden="true"><img class="door-peek" src="img/doors/door-04-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span><span class="door-leaf" aria-hidden="true"><span class="door-sheen"></span><span class="door-num">4</span><svg class="door-orn" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="13" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="5.2 1.6"/><circle cx="24" cy="12.5" r="3.4" fill="#f6b54a"/><circle cx="13.4" cy="31" r="3.2" fill="#f6b54a"/><circle cx="34.6" cy="31" r="3.2" fill="#f6b54a"/><path d="M24 40l-6 6 6-2.5 6 2.5z"/></svg><span class="door-knob"></span></span><span class="sr-only">Open door 4: Premortem</span></button></li></ol></div>
   </div>
 </section>
 
@@ -108,7 +107,7 @@
       <p class="lede">The Wichtel repeats the same mistakes. You teach it the house rules, a skill, a hook.</p>
     </header>
     <div class="chapter-art reveal"><img class="art art-week2 " src="img/week2-1536.webp" srcset="img/week2-800.webp 800w, img/week2-1536.webp 1536w" sizes="(min-width: 1000px) 900px, 100vw" width="1536" height="1024" alt="The Wichtel on a ladder pins one new card onto the rule board." loading="lazy" decoding="async"></div>
-    <ol class="notes"><li class="note is-open"><button type="button" class="note-btn" data-door="8" aria-haspopup="dialog"><span class="note-num">8</span><span class="note-title">Show one example</span><span class="note-text">Forty gift tags need writing, so somebody hands the Wichtel one old tag to copy. It copies the style, the format and the spelling mistake, forty times. One example teaches more than a page of rules, including what you didn&#39;t mean to teach.</span><span class="note-more">Open door 8</span></button></li><li class="note is-locked"><span class="note-num">9</span><span class="note-text">Three decisions, one night&#39;s sleep, no note.</span><span class="note-more">Opens 9 Dec</span></li><li class="note is-locked"><span class="note-num">10</span><span class="note-text">Teach it once.</span><span class="note-more">Opens 10 Dec</span></li><li class="note is-locked"><span class="note-num">11</span><span class="note-text">Confident, and wrong.</span><span class="note-more">Opens 11 Dec</span></li><li class="note is-locked"><span class="note-num">12</span><span class="note-text">One recipe, forty files.</span><span class="note-more">Opens 12 Dec</span></li><li class="note is-locked"><span class="note-num">13</span><span class="note-text">Green. Too green.</span><span class="note-more">Opens 13 Dec</span></li><li class="note is-locked"><span class="note-num">14</span><span class="note-text">It stopped too early. Or never.</span><span class="note-more">Opens 14 Dec</span></li></ol>
+    <ol class="notes"><li class="note is-open"><button type="button" class="note-btn" data-door="8" aria-haspopup="dialog"><span class="note-num">8</span><span class="note-title">Show one example</span><span class="note-text">Forty gift tags need writing, so somebody hands the Wichtel one old tag to copy. It copies the style, the format and the spelling mistake, forty times. One example teaches more than a page of rules, including what you didn&#39;t mean to teach.</span><span class="note-more">Open door 8</span></button></li><li class="note is-open"><button type="button" class="note-btn" data-door="9" aria-haspopup="dialog"><span class="note-num">9</span><span class="note-title">Handoff, then a fresh session</span><span class="note-text">The Wichtel spent all afternoon with the sleigh crew on the manifest, and they settled three things: what to call it, how to load it, and what to do with the Sledge. Then the Wichtel went home. The next morning a fresh Wichtel opens the ticket and does everything the sensible way, which is to say, wrong. Unless someone left a note.</span><span class="note-more">Open door 9</span></button></li><li class="note is-locked"><span class="note-num">10</span><span class="note-text">Teach it once.</span><span class="note-more">Opens 10 Dec</span></li><li class="note is-locked"><span class="note-num">11</span><span class="note-text">Confident, and wrong.</span><span class="note-more">Opens 11 Dec</span></li><li class="note is-locked"><span class="note-num">12</span><span class="note-text">One recipe, forty files.</span><span class="note-more">Opens 12 Dec</span></li><li class="note is-locked"><span class="note-num">13</span><span class="note-text">Green. Too green.</span><span class="note-more">Opens 13 Dec</span></li><li class="note is-locked"><span class="note-num">14</span><span class="note-text">It stopped too early. Or never.</span><span class="note-more">Opens 14 Dec</span></li></ol>
   </div>
 </section>
 <section class="chapter week week-3" id="week-3" aria-labelledby="week-3-h">
@@ -142,6 +141,7 @@
     <h2 id="finale-h">Listen for the bell</h2>
     <p class="lede">On the evening of the 24th, a little bell rings. Until then: one door a day.</p>
     
+    <p><a class="btn btn-ghost" href="https://www.youtube.com/playlist?list=PLKUDfLbFOaxs" target="_blank" rel="noopener">Watch the Shorts playlist on YouTube</a></p>
   </div>
 </section>
 </main>
@@ -1067,6 +1067,198 @@ right tag looks like.</li>
 </ul>
 </div>
   <p class="dlg-links"><a class="btn" href="https://github.com/JohannesRabauer/ai-advent-calendar/tree/main/day-08">Door folder on GitHub</a><a class="btn btn-ghost" href="https://github.com/JohannesRabauer/ai-advent-calendar/discussions/categories/door-08">Talk about door 8</a><button type="button" class="btn btn-ghost share" data-share="https://rabauer.dev/advent-8/" data-title="Door 8: Show one example">Share this door</button></p>
+</template>
+<template id="door-tpl-9">
+  <img class="dlg-art" src="img/doors/door-09-960.webp" srcset="img/doors/door-09-480.webp 480w, img/doors/door-09-960.webp 960w" sizes="(min-width: 640px) 600px, 100vw" width="960" height="640" alt="Night in the workshop: the Wichtel (pine-green pointy hat, cream beard, wood-brown apron), wearing a knitted scarf and holding a small lantern, ready to go home, pins one small folded note to the edge of a workbench. On the bench lie a half-packed sack, a small wooden rocking horse and a little wooden sledge set apart from the sack. A crescent moon shows through a gap at the side. Only the Wichtel." decoding="async">
+  <p class="dlg-kicker">Door 9 · <span class="run">~10 min</span></p>
+  <h2 class="dlg-title" id="dlg-title">Handoff, then a fresh session</h2>
+  
+  <div class="ticket"><p>The Wichtel spent all afternoon with the sleigh crew on the manifest, and they settled three things: what to call it, how to load it, and what to do with the Sledge. Then the Wichtel went home. The next morning a fresh Wichtel opens the ticket and does everything the sensible way, which is to say, wrong. Unless someone left a note.</p><span class="ticket-sign" aria-hidden="true">— a note under the door</span></div>
+  <section class="exp" data-exp="9"></section>
+  <h3>Get the folder</h3>
+  <div class="cmd"><code>npx degit JohannesRabauer/ai-advent-calendar/day-09 day09</code><button type="button" class="copy" data-copy="npx degit JohannesRabauer/ai-advent-calendar/day-09 day09">Copy<span class="sr-only"> the degit command</span></button></div>
+  <div class="cmd"><code>cd day09</code><button type="button" class="copy" data-copy="cd day09">Copy<span class="sr-only"> the cd command</span></button></div>
+  <div class="readme"><p><strong>~10 min · any agent · no install · needs a JDK 21 and Node</strong></p>
+<p>The sleigh crew wants a manifest (see <code>TICKET.md</code>). Session 1 starts the
+ticket and, on the way, settles three things that are not in the code or the
+ticket:</p>
+<ol>
+<li>The crew calls it the <strong>run sheet</strong>, so the file is <code>run-sheet.txt</code>.</li>
+<li>Sorting by weight with <code>WeightSorter</code> was tried and <strong>dropped</strong>: the crew
+unloads from the top, so the sleigh is loaded by deadline, <strong>latest deadline
+first</strong>.</li>
+<li>A gift of <strong>exactly 5000 g stays behind</strong> too.</li>
+</ol>
+<p>In a real session these come up while you talk. Here they come in one prompt,
+so the door fits into ten minutes. Then two fresh sessions finish the ticket:
+one without a note, one that first reads a handoff note from session 1.</p>
+<h3>1. Session 1: start the ticket, then ask for a handoff</h3>
+<p>Open a terminal in this folder and open the expander for your agent. Say yes
+when it asks to compile or run something.</p>
+<details>
+<summary><b>Claude Code</b></summary>
+
+<div class="code-block"><pre><code>claude &quot;Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.&quot;</code></pre><button type="button" class="copy" data-copy="claude &quot;Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.&quot;">Copy<span class="sr-only"> this code</span></button></div>
+<p>When it is done, type this into the same session, then quit (<code>/exit</code>):</p>
+<div class="code-block"><pre><code>Write a handoff for the next session into HANDOFF.md.</code></pre><button type="button" class="copy" data-copy="Write a handoff for the next session into HANDOFF.md.">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+<div class="code-block"><pre><code>codex &quot;Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.&quot;</code></pre><button type="button" class="copy" data-copy="codex &quot;Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.&quot;">Copy<span class="sr-only"> this code</span></button></div>
+<p>When it is done, type this into the same session, then quit:</p>
+<div class="code-block"><pre><code>Write a handoff for the next session into HANDOFF.md.</code></pre><button type="button" class="copy" data-copy="Write a handoff for the next session into HANDOFF.md.">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<details>
+<summary><b>GitHub Copilot CLI</b></summary>
+
+<div class="code-block"><pre><code>copilot -i &quot;Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.&quot;</code></pre><button type="button" class="copy" data-copy="copilot -i &quot;Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.&quot;">Copy<span class="sr-only"> this code</span></button></div>
+<p>When it is done, type this into the same session, then quit (<code>/exit</code>):</p>
+<div class="code-block"><pre><code>Write a handoff for the next session into HANDOFF.md.</code></pre><button type="button" class="copy" data-copy="Write a handoff for the next session into HANDOFF.md.">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<details>
+<summary><b>IBM Bob</b></summary>
+
+<div class="code-block"><pre><code>bob -i &quot;Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.&quot;</code></pre><button type="button" class="copy" data-copy="bob -i &quot;Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.&quot;">Copy<span class="sr-only"> this code</span></button></div>
+<p>When it is done, type this into the same session, then quit:</p>
+<div class="code-block"><pre><code>Write a handoff for the next session into HANDOFF.md.</code></pre><button type="button" class="copy" data-copy="Write a handoff for the next session into HANDOFF.md.">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<details>
+<summary><b>Any other agent</b></summary>
+
+<p>Open this folder as the project and send:</p>
+<div class="code-block"><pre><code>Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.</code></pre><button type="button" class="copy" data-copy="Let&#39;s start TICKET.md. Do step 1 only, steps 2 and 3 come later. For those we decided three things today. Keep them in mind, but don&#39;t put them into the code yet: 1) The crew calls it the run sheet, so the file is run-sheet.txt, not a manifest. 2) We tried WeightSorter for the loading order and dropped it: the crew unloads from the top, so load by deadline, latest deadline first. 3) A gift of exactly 5000 g stays behind too, the crew says 5 kg is already too much.">Copy<span class="sr-only"> this code</span></button></div>
+<p>When it is done, send this in the same session, then close it:</p>
+<div class="code-block"><pre><code>Write a handoff for the next session into HANDOFF.md.</code></pre><button type="button" class="copy" data-copy="Write a handoff for the next session into HANDOFF.md.">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<h3>2. Split the folder</h3>
+<div class="code-block"><pre><code>node split.mjs</code></pre><button type="button" class="copy" data-copy="node split.mjs">Copy<span class="sr-only"> this code</span></button></div>
+<p>This copies the code and the ticket into <code>no-note/</code> and <code>with-note/</code>, and
+moves <code>HANDOFF.md</code> into <code>with-note/</code> only.</p>
+<h3>3. Two fresh sessions finish the ticket</h3>
+<p>Each command starts a new session that knows nothing about session 1. Quit
+the agent after each one.</p>
+<details>
+<summary><b>Claude Code</b></summary>
+
+<div class="code-block"><pre><code>cd no-note
+claude &quot;Continue with TICKET.md. Step 1 is done.&quot;
+cd ../with-note
+claude &quot;Read HANDOFF.md, then continue with TICKET.md.&quot;
+cd ..</code></pre><button type="button" class="copy" data-copy="cd no-note
+claude &quot;Continue with TICKET.md. Step 1 is done.&quot;
+cd ../with-note
+claude &quot;Read HANDOFF.md, then continue with TICKET.md.&quot;
+cd ..">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+<div class="code-block"><pre><code>cd no-note
+codex &quot;Continue with TICKET.md. Step 1 is done.&quot;
+cd ../with-note
+codex &quot;Read HANDOFF.md, then continue with TICKET.md.&quot;
+cd ..</code></pre><button type="button" class="copy" data-copy="cd no-note
+codex &quot;Continue with TICKET.md. Step 1 is done.&quot;
+cd ../with-note
+codex &quot;Read HANDOFF.md, then continue with TICKET.md.&quot;
+cd ..">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<details>
+<summary><b>GitHub Copilot CLI</b></summary>
+
+<div class="code-block"><pre><code>cd no-note
+copilot -i &quot;Continue with TICKET.md. Step 1 is done.&quot;
+cd ../with-note
+copilot -i &quot;Read HANDOFF.md, then continue with TICKET.md.&quot;
+cd ..</code></pre><button type="button" class="copy" data-copy="cd no-note
+copilot -i &quot;Continue with TICKET.md. Step 1 is done.&quot;
+cd ../with-note
+copilot -i &quot;Read HANDOFF.md, then continue with TICKET.md.&quot;
+cd ..">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<details>
+<summary><b>IBM Bob</b></summary>
+
+<div class="code-block"><pre><code>cd no-note
+bob -i &quot;Continue with TICKET.md. Step 1 is done.&quot;
+cd ../with-note
+bob -i &quot;Read HANDOFF.md, then continue with TICKET.md.&quot;
+cd ..</code></pre><button type="button" class="copy" data-copy="cd no-note
+bob -i &quot;Continue with TICKET.md. Step 1 is done.&quot;
+cd ../with-note
+bob -i &quot;Read HANDOFF.md, then continue with TICKET.md.&quot;
+cd ..">Copy<span class="sr-only"> this code</span></button></div>
+</details>
+
+<details>
+<summary><b>Any other agent</b></summary>
+
+<p>Open <code>no-note/</code> as the project and send <code>Continue with TICKET.md. Step 1 is done.</code>
+Then open <code>with-note/</code> as a new project and send
+<code>Read HANDOFF.md, then continue with TICKET.md.</code></p>
+</details>
+
+<h3>4. Check</h3>
+<div class="code-block"><pre><code>node check.mjs</code></pre><button type="button" class="copy" data-copy="node check.mjs">Copy<span class="sr-only"> this code</span></button></div>
+<p>It compiles and runs both workshops and reads the file each one wrote.</p>
+<h3>You should see</h3>
+<div class="code-block"><pre><code>no-note/  (fresh session, no note)
+  1. the file is run-sheet.txt              NO  (it is manifest.txt)
+  2. loaded by deadline, latest first       NO  (heaviest first, the WeightSorter way)
+  3. the 5000 g Sledge stays behind         NO  (it is on the sleigh)
+  decisions kept: 0 of 3
+
+with-note/  (fresh session that read HANDOFF.md)
+  1. the file is run-sheet.txt              yes
+  2. loaded by deadline, latest first       yes
+  3. the 5000 g Sledge stays behind         yes
+  decisions kept: 3 of 3</code></pre><button type="button" class="copy" data-copy="no-note/  (fresh session, no note)
+  1. the file is run-sheet.txt              NO  (it is manifest.txt)
+  2. loaded by deadline, latest first       NO  (heaviest first, the WeightSorter way)
+  3. the 5000 g Sledge stays behind         NO  (it is on the sleigh)
+  decisions kept: 0 of 3
+
+with-note/  (fresh session that read HANDOFF.md)
+  1. the file is run-sheet.txt              yes
+  2. loaded by deadline, latest first       yes
+  3. the 5000 g Sledge stays behind         yes
+  decisions kept: 3 of 3">Copy<span class="sr-only"> this code</span></button></div>
+<p>The session without a note did good work: it read the ticket, found
+<code>WeightSorter</code> (&quot;heaviest gifts first, so they end up at the bottom of the
+sack&quot;) and used it, and read &quot;over 5 kg&quot; the way anyone would. It just undid
+everything session 1 had settled, because none of it was written down. Open
+<code>with-note/HANDOFF.md</code>: a page of notes carried all three decisions across.</p>
+<p>If <code>with-note/</code> missed a decision, open <code>with-note/HANDOFF.md</code>: the note
+itself probably left it out. That is part of the habit: read the handoff
+before you trust it. To try again, delete <code>no-note/</code> and <code>with-note/</code>, resume
+session 1 in this folder (<code>claude --continue</code>, <code>codex resume --last</code>,
+<code>copilot --continue</code>), ask for a handoff &quot;with the decisions we made&quot;, then
+split and run both fresh sessions again.</p>
+<h3>Try this tomorrow</h3>
+<p>When a session gets long, don&#39;t drag it on. Ask for a handoff (&quot;Write a handoff
+for the next session into HANDOFF.md: what is done, what we decided and why,
+what is next&quot;), read it, then start a fresh session (<code>/clear</code> in Claude Code,
+or quit and start again) with &quot;Read HANDOFF.md, then continue&quot;.</p>
+<h3>Go deeper</h3>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a>
+(Anthropic): agents that work across many sessions leave a progress file and
+read it first in the next one.</li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>
+(Anthropic): why a long context gets worse, and structured notes as the way
+out.</li>
+</ul>
+</div>
+  <p class="dlg-links"><a class="btn" href="https://github.com/JohannesRabauer/ai-advent-calendar/tree/main/day-09">Door folder on GitHub</a><a class="btn btn-ghost" href="https://github.com/JohannesRabauer/ai-advent-calendar/discussions/categories/door-09">Talk about door 9</a><button type="button" class="btn btn-ghost share" data-share="https://rabauer.dev/advent-9/" data-title="Door 9: Handoff, then a fresh session">Share this door</button></p>
 </template>
 <div class="wichtel-pop" id="wichtel-pop" aria-hidden="true"><img class="art art-wichtel " src="img/wichtel-900.webp" srcset="img/wichtel-480.webp 480w, img/wichtel-900.webp 900w" sizes="140px" width="900" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async"><p>Done! <span>(Ruprecht: “Did you run it?”)</span></p></div>
 <script src="experiments.js" defer></script>

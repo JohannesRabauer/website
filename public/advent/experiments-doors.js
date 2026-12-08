@@ -221,3 +221,45 @@ AdventExp.add(8, {
     reset();
   },
 });
+
+AdventExp.add(9, {
+  title: 'What goes into the note?',
+  lead: 'Yesterday you worked on a ticket with the Wichtel and settled a few things in the chat. Today a fresh session takes over. It can read the code and the ticket, but not yesterday\'s chat. Tick what you write into the handoff note.',
+  guess: 'Which lines does the fresh session really need?',
+  html: `<div class="x-lab">Things said in yesterday's chat</div>
+<div class="x-q"></div>
+<div class="x-row" style="margin:.75rem 0"><button type="button" class="x-go x-run">Start the fresh session</button><span class="x-score x-sc"></span></div>
+<div class="x-o"></div>
+<p class="x-note">In our test runs a fresh session kept 0 of the 3 decisions without a note and 3 of 3 with one, in all five usable runs. The five other lines are examples.</p>`,
+  init(r, { $, chks, ans }) {
+    const L = [
+      ['We tried sorting by weight and dropped it. The crew unloads from the top, so the sleigh is loaded by deadline, latest first.', 1, 'sorts by weight again, heaviest first'],
+      ['The ticket asks for a list of every gift on the sleigh, called a manifest.', 0],
+      ['The crew calls that list the run sheet, so the file is run-sheet.txt.', 1, 'follows the ticket and writes manifest.txt'],
+      ['A gift has a name, a weight and a deadline.', 0],
+      ['A gift of exactly 5000 g stays behind too, not only heavier ones.', 1, 'puts the 5000 g gift on the sleigh'],
+      ['The sorting code lives in src/workshop.', 0],
+      ['The build compiled.', 0, '', 'It can run the build itself.'],
+      ['The project uses Java 21.', 0],
+    ];
+    let on = [];
+    chks($('.x-q', r), L.map((l) => l[0]), on, (a) => { on = a; $('.x-o', r).innerHTML = ''; $('.x-sc', r).textContent = ''; ans(r); });
+    $('.x-run', r).onclick = () => {
+      let kept = 0;
+      let rows = '';
+      L.forEach((l, i) => {
+        const y = on.includes(i);
+        if (l[1]) {
+          if (y) kept++;
+          rows += `<tr><td><span class="x-tag ${y ? 'good' : 'bad'}">${y ? 'kept' : 'lost'}</span></td><td>${l[0]}${y ? '' : ` <span class="x-badtxt">The fresh session ${l[2]}.</span>`}</td></tr>`;
+        } else {
+          rows += `<tr><td><span class="x-tag ${y ? 'warn' : ''}">${y ? 'noise' : 'skipped, fine'}</span></td><td class="x-mute">${l[0]} ${l[3] || 'It finds this in the code or the ticket.'}</td></tr>`;
+        }
+      });
+      const noise = on.length - kept;
+      $('.x-o', r).innerHTML = `<table class="x-table"><tbody>${rows}</tbody></table>`;
+      $('.x-sc', r).textContent = `${kept} of 3 decisions kept${noise ? `, ${noise} line${noise > 1 ? 's' : ''} of noise` : ''}`;
+      ans(r, 'Only the three decisions that live nowhere but in the chat: the run-sheet name, loading by deadline, and the 5000 g rule. Everything else the fresh session finds itself. Extra lines do no harm here, but in a real note they bury the three that matter.');
+    };
+  },
+});
