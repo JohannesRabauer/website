@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { FaVolumeUp, FaLaptopCode, FaChevronDown, FaProjectDiagram } from "react-icons/fa";
+import { FaVolumeUp, FaLaptopCode, FaChevronDown, FaProjectDiagram, FaGift } from "react-icons/fa";
 import Image from "next/image";
 import { useRef } from "react";
 import Link from "next/link";
@@ -171,6 +171,30 @@ function Hero() {
               aria-hidden="true"
             />
           </Link>
+        </motion.div>
+
+        {/* Advent calendar CTA (static page in /public, so a plain anchor) */}
+        <motion.div variants={itemVariants} className="mx-auto mb-8 w-full max-w-xl">
+          <a
+            href="/advent/"
+            className="group flex items-center justify-between gap-4 rounded-2xl border border-cyber-pink/35 bg-cyber-pink/[0.07] p-5 text-left shadow-[0_0_24px_rgba(255,45,149,0.07)] transition-all hover:-translate-y-0.5 hover:border-cyber-pink/60 hover:bg-cyber-pink/[0.11] hover:shadow-[0_0_36px_rgba(255,45,149,0.16)] md:p-6"
+          >
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cyber-cyan/75 mb-1">
+                {"// 1–24 december"}
+              </p>
+              <h3 className="text-xl font-extrabold text-cyber-pink md:text-2xl">
+                AI Advent Calendar
+              </h3>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/55">
+                24 doors, one small AI lesson for developers each day, set in the Christkind&apos;s workshop.
+              </p>
+            </div>
+            <FaGift
+              className="hidden shrink-0 text-5xl text-cyber-pink/50 transition-all group-hover:text-cyber-pink md:block"
+              aria-hidden="true"
+            />
+          </a>
         </motion.div>
 
         {/* Social badges */}
