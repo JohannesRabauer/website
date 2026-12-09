@@ -263,3 +263,31 @@ AdventExp.add(9, {
     };
   },
 });
+
+AdventExp.add(10, {
+  title: 'One short line, with and without the skill',
+  lead: 'Every gift is wrapped in the same ten steps, 184 words in a file. This door turns them into a skill: a small instruction file the Wichtel loads when you name it. Then you send one short line for order 42, and a check script tests the slip against the ten steps. Send it both ways.',
+  guess: 'Without the skill, does the slip still pass the check?',
+  html: `<div class="x-box x-mono" style="margin-bottom:.6rem">Order 42: Lena, age 5, snow globe, size small, fragile, 400 g, due 23.12.2026</div>
+<div class="x-row"><button type="button" class="x-go x-on">Send with the skill</button><button type="button" class="x-go x-off">Send without the skill</button></div>
+<div class="x-out" style="margin-top:.75rem"><p class="x-wait">Send it one way first.</p></div>`,
+  init(r, { $, esc, ans }) {
+    const ST = ['Order looked up', 'Paper by size (small is red)', 'Bubble wrap if fragile', 'Ribbon: silver, wide under age 6', 'Tag text, date as DD.MM.YYYY', 'Weight in kg, one decimal', 'Label on the bottom', 'Ship-by two days before', 'Slip file with the nine lines', 'Line in wrapped/log.csv'];
+    const seen = {};
+    const W = {
+      on: ['Use the wrap-gift skill for order 42.', 'wrapped/order-42.txt', ['Order: 42', 'Child: Lena', 'Paper: red', 'Padding: bubble wrap', 'Ribbon: silver, wide', 'Tag: To Lena, from the workshop. Open on 23.12.2026.', 'Weight: 0.4 kg', 'Label: bottom', 'Ship by: 21.12.2026', '', 'wrapped/log.csv: 42,wrapped']],
+      off: ['Wrap order 42.', 'wrapped/42.txt (example)', ['Gift: snow globe for Lena', 'Wrapping: festive paper, handle with care', 'Tag: "Merry Christmas, Lena!"']],
+    };
+    function show(k) {
+      seen[k] = 1;
+      const w = W[k];
+      const right = k === 'on'
+        ? `<div class="x-lab" style="margin-top:0">Check script</div>${ST.map((s, i) => `<div style="display:flex;gap:.5rem;align-items:center;margin:3px 0"><span class="x-tag good">${i + 1}</span><span style="font-size:.88rem">${s}</span></div>`).join('')}<p class="x-score">Order 42: all ten steps right</p>`
+        : '<div class="x-lab" style="margin-top:0">Check script</div><p><span class="x-tag bad">fails</span></p><p style="font-size:.9rem;margin:.4rem 0 0">Another file name, other fields, no ribbon. With nothing to go on, the Wichtel invented its own slip.</p>';
+      $('.x-out', r).innerHTML = `<p class="x-mono" style="margin:0 0 .5rem">You: ${w[0]}</p><div class="x-cols"><div class="x-box"><div class="x-lab" style="margin-top:0">${w[1]}</div><div class="x-mono">${w[2].map((l) => esc(l) || '&nbsp;').join('<br>')}</div></div><div class="x-box">${right}</div></div>${k === 'off' ? '<p class="x-note">The slip is an example; what failed is what our control run showed.</p>' : '<p class="x-note">All ten steps came out right in every skill run of our tests.</p>'}`;
+      if (seen.on && seen.off) ans(r, 'No. Without the skill the Wichtel invents its own slip and the check fails. With the skill, seven words get all ten steps right, and nobody pastes the 184 words again.');
+    }
+    $('.x-on', r).onclick = () => show('on');
+    $('.x-off', r).onclick = () => show('off');
+  },
+});
