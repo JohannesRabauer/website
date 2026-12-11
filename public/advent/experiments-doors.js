@@ -291,3 +291,47 @@ AdventExp.add(10, {
     $('.x-off', r).onclick = () => show('off');
   },
 });
+
+AdventExp.add(12, {
+  title: 'Forty edits, forty chances to slip',
+  lead: 'Forty files call an old method that must change. The Wichtel can edit the forty files one at a time, or write a recipe: a small tested program that makes the same change in every file. Set how often a single one-at-a-time edit goes wrong.',
+  guess: 'If each single edit goes wrong only 2% of the time, how often are all 40 files right?',
+  html: `<div class="x-lab">Chance that one single edit goes wrong: <b class="x-pv"></b> %</div>
+<input type="range" class="x-p" min="0" max="5" step="0.5" value="2" aria-label="Chance that one edit goes wrong, in percent">
+<div class="x-row" style="margin:.6rem 0"><button type="button" class="x-go x-run">Run the whole job 100 times</button></div>
+<div class="x-lab">Edit 40 files one at a time · <b class="x-sc">not run yet</b></div>
+<div class="x-o x-grid" style="grid-template-columns:repeat(20,minmax(0,1fr))"></div>
+<div class="x-lab">One recipe, run on all 40, assuming it passed its test once · <b class="x-rs">not run yet</b></div>
+<div class="x-rc x-grid" style="grid-template-columns:repeat(20,minmax(0,1fr))"></div>
+<div class="x-legend"><span class="x-tag good">all 40 files right</span><span class="x-tag bad">at least one file wrong</span></div>
+<p class="x-note">The per-edit rate is up to you; the simulation is not measured. A typical slip: a look-alike method in another class, Ribbon.wrap, changed by mistake. In our tests the recipe got all 40 right; one run missed 4 files written in a different form and still said it was done. The door's check caught that.</p>`,
+  init(r, { $, R, cell, ans }) {
+    const label = () => { $('.x-pv', r).textContent = (+$('.x-p', r).value).toFixed(1); };
+    $('.x-p', r).oninput = () => {
+      label();
+      $('.x-o', r).innerHTML = '';
+      $('.x-rc', r).innerHTML = '';
+      $('.x-sc', r).textContent = 'not run yet';
+      $('.x-rs', r).textContent = 'not run yet';
+      ans(r);
+    };
+    $('.x-run', r).onclick = () => {
+      const p = +$('.x-p', r).value / 100;
+      let ok = 0;
+      let h = '';
+      for (let i = 0; i < 100; i++) {
+        let good = true;
+        for (let j = 0; j < 40 && good; j++) if (R() < p) good = false;
+        if (good) ok++;
+        h += cell(good ? 'good' : 'bad', '', good ? 'all 40 right' : 'at least one wrong');
+      }
+      $('.x-o', r).innerHTML = h;
+      $('.x-sc', r).textContent = `${ok} of 100 jobs perfect`;
+      $('.x-rc', r).innerHTML = Array.from({ length: 100 }, () => cell('good', '', 'all 40 right')).join('');
+      $('.x-rs', r).textContent = '100 of 100 jobs perfect';
+      const pc = Math.round((1 - p) ** 40 * 100);
+      ans(r, p ? `Small slips add up. At ${(p * 100).toFixed(1)}% per edit, all 40 are right in only about ${pc}% of jobs. A tested recipe makes the same change everywhere.` : 'At 0% nothing can go wrong, so both rows are perfect. Move the slider up a little and run again.');
+    };
+    label();
+  },
+});
