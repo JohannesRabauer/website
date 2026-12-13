@@ -374,3 +374,54 @@ AdventExp.add(13, {
     $('.x-a', r).innerHTML = '<p class="x-wait" style="grid-column:1/-1">Choose how you ask.</p>';
   },
 });
+
+AdventExp.add(14, {
+  title: 'A goal, a budget and a floor',
+  lead: '79 crates weigh 2500 kg in total and the sleigh lifts 100 kg, so no loading can need fewer than 25 trips. Today it takes 31. The Wichtel can loop: change the loader, count the trips, try again.',
+  guess: 'The everyday request stops early. Switch to a goal and a budget, with the goal at 24 trips. What happens?',
+  html: `<div class="x-s"></div>
+<div class="x-cols" style="margin-top:.4rem"><div><div class="x-lab">Goal: <b class="x-gv"></b> trips or fewer <span class="x-off"></span></div><input type="range" class="x-gl" min="22" max="30" value="24" aria-label="Goal in trips"></div><div><div class="x-lab">Budget: at most <b class="x-bv"></b> runs <span class="x-off"></span></div><input type="range" class="x-b" min="1" max="8" value="5" aria-label="Budget in runs"></div></div>
+<div class="x-o" style="margin-top:.6rem"></div>
+<p class="x-note">The runs follow one of our test runs: 27, 26, 26, then 25. The everyday request stopped at 27 in all 4 tests; with the goal of 25 every run reached it within 2 to 4 runs. What happens after 25 is drawn, not measured.</p>`,
+  init(r, { $, $$, seg, ans }) {
+    const T = [27, 26, 26, 25, 25, 25, 25, 25];
+    let mode = 0;
+    function upd() {
+      const g = +$('.x-gl', r).value;
+      const b = +$('.x-b', r).value;
+      let n;
+      let why;
+      $('.x-gv', r).textContent = g;
+      $('.x-bv', r).textContent = b;
+      $('.x-gl', r).disabled = $('.x-b', r).disabled = !mode;
+      $$('.x-off', r).forEach((x) => { x.textContent = mode ? '' : '(not used)'; });
+      if (!mode) {
+        n = 1;
+        why = 'The Wichtel picked its own finish line after one run and said it was done.';
+      } else {
+        n = b;
+        why = 'The budget ran out, so it stopped and reported what it tried.';
+        for (let i = 0; i < b; i++) if (T[i] <= g) { n = i + 1; why = 'Goal reached, so it stopped at once.'; break; }
+        if (g < 25 && n === b) why = `The budget ran out. ${g} is below the floor of 25, so no run could ever reach it. Without a budget, this loop would never end.`;
+      }
+      const W = 600;
+      const H = 180;
+      const bw = (W - 80) / 8;
+      const y = (v) => 16 + ((31 - v) / (31 - 22)) * (H - 50);
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Trips per run"><text x="4" y="12">trips (today: 31)</text><text x="4" y="${y(30) + 4}">30</text><text x="4" y="${y(25) + 4}">25</text><line x1="40" x2="${W - 10}" y1="${y(25)}" y2="${y(25)}" stroke="#5b6478" stroke-dasharray="2 4"/><text x="${W - 80}" y="${y(25) + 14}">floor: 25</text>`;
+      if (mode) svg += `<line x1="40" x2="${W - 10}" y1="${y(g)}" y2="${y(g)}" stroke="#24406b"/><text x="44" y="${y(g) + 14}" style="fill:#24406b">goal: ${g}</text>`;
+      for (let i = 0; i < 8; i++) {
+        const on = i < n;
+        const x = 44 + i * bw;
+        svg += `<rect x="${x}" y="${y(T[i])}" width="${bw - 12}" height="${H - 30 - y(T[i])}" rx="3" fill="${on ? '#24406b22' : 'transparent'}" stroke="${on ? '#24406b' : '#1b223333'}" stroke-dasharray="${on ? '0' : '3 3'}"/><text x="${x + (bw - 12) / 2 - 6}" y="${y(T[i]) - 4}">${on ? T[i] : ''}</text><text x="${x + (bw - 12) / 2 - 12}" y="${H - 14}">run ${i + 1}</text>`;
+      }
+      $('.x-o', r).innerHTML = `${svg}</svg><p class="x-score">Stops after ${n} run${n > 1 ? 's' : ''} at ${T[n - 1]} trips</p><p style="margin:.3rem 0 0">${why}</p>`;
+      if (mode && g < 25) ans(r, 'It never gets there, because 25 is the floor. The budget is what makes it stop. Without one, the loop would keep trying forever.');
+      else ans(r);
+    }
+    seg($('.x-s', r), [[0, 'Everyday request: "use fewer trips"'], [1, 'With a goal and a budget']], 0, (v) => { mode = v; upd(); });
+    $('.x-gl', r).oninput = upd;
+    $('.x-b', r).oninput = upd;
+    upd();
+  },
+});
