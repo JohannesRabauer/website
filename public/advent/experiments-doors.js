@@ -425,3 +425,26 @@ AdventExp.add(14, {
     upd();
   },
 });
+
+AdventExp.add(16, {
+  title: 'Which check sees which problem?',
+  lead: 'The Wichtel adds a sorter, runs only the unit tests, sees them pass and says "done". Tick more checks and see which problems still slip through. A "?" means that check is not run.',
+  guess: 'Which check notices that the real app reads every gift as MEDIUM?',
+  html: `<div class="x-lab">Checks you run</div>
+<div class="x-q"></div>
+<p class="x-note">The first two problems are the real ones in this door: in every one of our test runs the unit tests passed and both other checks failed. The third is an example of what unit tests do catch.</p>`,
+  init(r, { matrix, ans }) {
+    matrix(r, [
+      'Unit tests <small>small tests the Wichtel wrote, with gifts built in code</small>',
+      'Compiler warnings <small>what the compiler complains about without failing</small>',
+      'Smoke test <small>start the app once, the way a user would, with the real gifts.csv</small>',
+    ], [
+      ['gifts.csv writes sizes as S, M and L, but the app never reads those letters, so every gift becomes MEDIUM', [2]],
+      ['A useless (int) cast in Workshop', [1]],
+      ['The new sorter crashes on an empty list', [0]],
+    ], [0], (on) => {
+      if (on.includes(2)) ans(r, 'Only the smoke test. The unit tests build their gifts in code and never touch gifts.csv, so they stay green while the real app is wrong. "Done" means it runs.');
+      else ans(r);
+    });
+  },
+});
