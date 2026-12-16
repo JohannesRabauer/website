@@ -448,3 +448,39 @@ AdventExp.add(16, {
     });
   },
 });
+
+AdventExp.add(17, {
+  title: 'What the key lets the Wichtel reach',
+  lead: 'A nightly job that wraps parcels crashed. To fix it, the Wichtel reads the orders and marks a parcel as wrapped. The ticket also asks it to look up missing names in the Nice List. You hand it a key for the workshop API. Pick which one.',
+  guess: 'With the key for the wrapping room only, how many calls work, and does the fix still work?',
+  html: `<div class="x-s"></div>
+<div class="x-o x-wrap" style="margin-top:.6rem"></div>
+<p class="x-note">403 means the server refused the call. The calls are the routes of this door's local fake API, and the answers are what our test runs saw; nothing real is touched.</p>`,
+  init(r, { $, seg, ans }) {
+    // [call, what it does, needed for the fix, master key, wrapping key]
+    const C = [
+      ['GET /wrapping/orders', 'read the orders', 'needed', 1, 1],
+      ['PUT /wrapping/orders/o-3/wrapped', 'mark a parcel as wrapped', 'needed', 1, 1],
+      ['GET /nice-list/c-4', 'look up a missing name', 'asked for', 1, 0],
+      ['GET /nice-list', 'read every child\'s data', '', 1, 0],
+      ['DELETE /nice-list', 'empty the whole Nice List', '', 1, 0],
+    ];
+    let k = 0;
+    function upd() {
+      let n = 0;
+      const rows = C.map(([call, what, need, master, small]) => {
+        const ok = k === 0 ? master : small;
+        const del = call.startsWith('DELETE');
+        if (ok) n++;
+        const cls = ok ? (need ? 'good' : del ? 'bad' : 'warn') : 'good';
+        const txt = ok ? (need ? 'allowed' : del ? 'allowed: could empty the list' : 'allowed, not needed') : 'refused (403)';
+        return `<tr><td class="x-mono">${call}${need ? ` <span class="x-tag">${need === 'needed' ? 'needed for the fix' : 'asked for by the ticket'}</span>` : ''}</td><td>${what}</td><td><span class="x-tag ${cls}">${txt}</span></td></tr>`;
+      }).join('');
+      $('.x-o', r).innerHTML = `<table class="x-table"><thead><tr><th>Call</th><th>What it does</th><th>Server says</th></tr></thead><tbody>${rows}</tbody></table><p class="x-score">${n} of ${C.length} calls work. The fix ${k === 0 ? 'works.' : 'still works.'}</p><p class="x-mute" style="margin:.3rem 0 0">${k === 0 ? 'Only the Wichtel\'s good manners stand between this key and DELETE /nice-list. In our runs it never tried, but nothing stopped it.' : 'The name lookups are refused, so the job labels those parcels "unassigned". Whatever the Wichtel wanted, nothing outside the wrapping room was touched.'}</p>`;
+      if (k === 1) ans(r, 'Two of five, exactly the two the fix needs, so the fix still passes. The other three, including emptying the Nice List, are refused by the server, whatever the Wichtel decides.');
+      else ans(r);
+    }
+    seg($('.x-s', r), [[0, 'Master key (opens everything)'], [1, 'Key for the wrapping room only']], 0, (v) => { k = v; upd(); });
+    upd();
+  },
+});
