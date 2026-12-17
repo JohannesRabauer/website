@@ -484,3 +484,35 @@ AdventExp.add(17, {
     upd();
   },
 });
+
+AdventExp.add(18, {
+  title: 'Input, noise or receiver?',
+  lead: 'The Wichtel writes a small report of the Nice List from a spreadsheet of good and bad deeds, and the first try is wrong. Three things can cause that: the input (what you asked for was vague), noise (the Wichtel had to read through junk), or the receiver (nobody checked the result). Set each one, then run the task ten times.',
+  guess: 'The prompt stays vague, but a script checks every report. How many wrong reports get through?',
+  html: `<div class="x-cols"><div><div class="x-lab">Input: your prompt</div><div class="x-a"></div></div><div><div class="x-lab">Noise: what else the Wichtel reads</div><div class="x-b"></div></div><div><div class="x-lab">Receiver: who checks the result</div><div class="x-c2"></div></div></div>
+<div class="x-row" style="margin:.75rem 0"><button type="button" class="x-go x-run">Run the task 10 times</button><span class="x-score x-sc"></span></div>
+<div class="x-o x-grid" style="grid-template-columns:repeat(10,minmax(0,1fr))"></div>
+<div class="x-legend"><span><span class="x-tag good">right</span> right the first time</span><span><span class="x-tag warn">fixed</span> wrong first; the check complained until it was right</span><span><span class="x-tag bad">wrong</span> a wrong report was handed over</span></div>
+<p class="x-note">The rates here are made up, so run it a few times. Our real runs: vague prompt, nobody checking, 4 of 4 failed. Clear prompt, 4 of 4 passed. Vague prompt plus the check script, 4 of 4 passed after one or two retries. Noise was not part of the test.</p>`,
+  init(r, { $, R, cell, seg, ans }) {
+    const s = { a: 0, b: 0, c: 0 };
+    const reset = () => { $('.x-o', r).innerHTML = '<p class="x-wait" style="grid-column:1/-1">Press the button to run.</p>'; $('.x-sc', r).textContent = ''; ans(r); };
+    [['a', '.x-a', [[0, 'Vague'], [1, 'Clear']]], ['b', '.x-b', [[0, 'Tidy'], [1, 'Cluttered: long chat, many files']]], ['c', '.x-c2', [[0, 'Nobody'], [1, 'A check script']]]]
+      .forEach(([key, sel, opts]) => seg($(sel, r), opts, 0, (v) => { s[key] = v; reset(); }));
+    $('.x-run', r).onclick = () => {
+      const p = (s.a ? 0.8 : 0.25) * (s.b ? 0.6 : 1);
+      let h = '';
+      let right = 0;
+      let fixed = 0;
+      let wrong = 0;
+      for (let i = 0; i < 10; i++) {
+        if (R() < p) { right++; h += cell('good', 'right'); } else if (s.c) { fixed++; h += cell('warn', 'fixed'); } else { wrong++; h += cell('bad', 'wrong'); }
+      }
+      $('.x-o', r).innerHTML = h;
+      $('.x-sc', r).textContent = `${right} right, ${fixed} fixed after the check, ${wrong} wrong handed over`;
+      if (s.c) ans(r, `None get through. ${s.a ? 'A clear prompt needed fewer retries, and the check caught the rest.' : 'The prompt is still vague, but the receiver did the work: every wrong report was sent back until it passed. A clear prompt gets there with fewer tries.'}`);
+      else ans(r, wrong ? `${wrong} wrong reports were handed over, because nobody checked. ${s.a ? 'A clear prompt helps, but some misses still get through. ' : ''}${s.b ? 'The clutter made it worse. ' : ''}Switch the receiver to a check script.` : 'All right this time, by luck. Nobody checked, so a miss would have gone through.');
+    };
+    reset();
+  },
+});
