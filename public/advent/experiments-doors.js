@@ -516,3 +516,37 @@ AdventExp.add(18, {
     reset();
   },
 });
+
+AdventExp.add(19, {
+  title: 'In how many situations does it start?',
+  lead: 'A shop app needs three things to start: a cloud API key, a database server and working wifi. The workshop has none of them. The Wichtel can add local fakes: stand-ins for the API and the database that run on your own machine. There are eight combinations of key, database and wifi.',
+  guess: 'Before the change, in how many of the eight combinations does the app start? Guess, then show it.',
+  html: `<div class="x-s"></div>
+<div class="x-o x-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:.6rem"></div>
+<p class="x-score x-sc"></p>
+<p class="x-note">In our test runs the local start took about one second, and the real setup still worked.</p>`,
+  init(r, { $, seg, ans }) {
+    let loc = 0;
+    const seen = {};
+    function upd() {
+      seen[loc] = 1;
+      let n = 0;
+      let h = '';
+      for (let m = 0; m < 8; m++) {
+        const k = m & 1;
+        const d = m & 2;
+        const w = m & 4;
+        const all = k && d && w;
+        const go = loc || all;
+        if (go) n++;
+        h += `<div class="x-c ${go ? 'good' : 'bad'}" style="flex-direction:column;min-height:64px;padding:6px"><span>${k ? 'cloud key' : 'no cloud key'}<br>${d ? 'database' : 'no database'} · ${w ? 'wifi' : 'no wifi'}</span><b>${go ? (all ? 'starts, real setup' : 'starts, local fakes') : 'does not start'}</b></div>`;
+      }
+      $('.x-o', r).innerHTML = h;
+      $('.x-sc', r).textContent = `Starts in ${n} of 8 combinations`;
+      if (seen[0] && seen[1]) ans(r, 'Before: 1 of 8, only when everything is there. After: 8 of 8. The real setup is still used when it is available.');
+      else ans(r, loc ? 'Now compare with the app before the change.' : 'Only 1 of 8: the app needs all three at once. Now switch on the local fakes.');
+    }
+    seg($('.x-s', r), [[0, 'Show: before the change'], [1, 'Show: after, with local fakes']], -1, (v) => { loc = v; upd(); });
+    $('.x-o', r).innerHTML = '<p class="x-wait" style="grid-column:1/-1">Make your guess, then pick a view.</p>';
+  },
+});
