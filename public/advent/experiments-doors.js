@@ -550,3 +550,44 @@ AdventExp.add(19, {
     $('.x-o', r).innerHTML = '<p class="x-wait" style="grid-column:1/-1">Make your guess, then pick a view.</p>';
   },
 });
+
+AdventExp.add(21, {
+  title: 'Four at a time',
+  lead: 'Twenty wish letters, one Wichtel call per letter. The calls run headless: as commands from a script, without a chat window, so several can run at once. Each call takes about 12 seconds.',
+  guess: 'Four at a time take about a minute. How long with ten at a time? Set 10 and press Run. And why not always run ten?',
+  html: `<div class="x-lab">At once: <b class="x-cv"></b></div>
+<input type="range" class="x-c1" min="1" max="10" value="4" aria-label="Calls at once">
+<div class="x-row" style="margin:.6rem 0"><button type="button" class="x-go x-run">Run</button><span class="x-score x-sc"></span></div>
+<div class="x-o x-grid" style="grid-template-columns:repeat(10,minmax(0,1fr))"></div>
+<p class="x-note">Played back faster than real time. In our test runs, twenty letters four at a time took 50 to 66 seconds with Claude Code, with every one of the 20 answers valid.</p>`,
+  init(r, { $, cell, ans }) {
+    let timer = null;
+    const paint = (n) => { $('.x-o', r).innerHTML = Array.from({ length: 20 }, (_, i) => cell(i < n ? 'good' : '', `L${i + 1}`)).join(''); };
+    const label = () => {
+      const c = +$('.x-c1', r).value;
+      const rounds = Math.ceil(20 / c);
+      $('.x-cv', r).textContent = c;
+      $('.x-sc', r).textContent = `${rounds} round${rounds > 1 ? 's' : ''} of up to ${c} letters`;
+    };
+    $('.x-run', r).onclick = () => {
+      const c = +$('.x-c1', r).value;
+      let n = 0;
+      let s = 0;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (!r.isConnected) { clearInterval(timer); return; }
+        n = Math.min(20, n + c);
+        s += 12;
+        paint(n);
+        $('.x-sc', r).textContent = `${n < 20 ? 'Running, ' : 'Done in '}${s} s`;
+        if (n >= 20) {
+          clearInterval(timer);
+          ans(r, 'Ten at a time take 24 seconds: two rounds of 12. More at once is faster, until the provider\'s rate limit (how many calls you may make per minute) slows you down or refuses calls. That is why the door\'s script runs four.');
+        }
+      }, 450);
+    };
+    $('.x-c1', r).oninput = () => { clearInterval(timer); paint(0); label(); ans(r); };
+    paint(0);
+    label();
+  },
+});
