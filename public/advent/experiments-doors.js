@@ -591,3 +591,28 @@ AdventExp.add(21, {
     label();
   },
 });
+
+AdventExp.add(22, {
+  title: 'The right Wichtel for each task',
+  lead: 'Five tasks for the workshop code: four small ones and one hard one, packing the sleigh in the fewest trips. Two helpers wait: quick-wichtel on a small, cheap model and strong-wichtel on a strong, more expensive one. Pick how to hand out the tasks and read the receipt from our test runs.',
+  guess: 'Give the hard task to the small, cheap model too. Does it fail?',
+  html: `<div class="x-s"></div>
+<div class="x-o" style="margin-top:.75rem"><p class="x-wait">Pick a way to hand out the tasks.</p></div>
+<p class="x-note">Measured with Claude Code; costs are its own list-price numbers for the whole job. Your numbers will differ.</p>`,
+  init(r, { $, seg, ans }) {
+    const C = {
+      strong: { who: 'all five to strong-wichtel', cost: '$0.59', time: '72 s', pass: '5 of 5', note: 'One run. The safe default, and the most expensive.' },
+      split: { who: 'four easy ones to quick-wichtel, the hard one to strong-wichtel', cost: '$0.31 to $0.42', time: '87 to 102 s', pass: '5 of 5', note: 'Three runs. 30 to 47% cheaper than all strong. The small model got every easy task right.' },
+      quick: { who: 'all five to quick-wichtel, the hard one too', cost: '$0.19', time: '104 s', pass: '5 of 5', note: 'One run. The hard task passed too: it took the small model 88 s and about 9,000 tokens of output, against 26 to 46 s and 2,300 to 3,700 tokens on the strong one.' },
+    };
+    const seen = {};
+    function show(k) {
+      seen[k] = 1;
+      const c = C[k];
+      $('.x-o', r).innerHTML = `<div class="x-box"><p style="margin:0 0 .5rem"><b>Who did what:</b> ${c.who}</p><div class="x-row"><span class="x-tag">cost ${c.cost}</span><span class="x-tag">time ${c.time}</span><span class="x-tag good">checks passed: ${c.pass}</span></div><p style="margin:.6rem 0 0">${c.note}</p></div>`;
+      if (seen.quick) ans(r, 'No, it passed, just slower and with 2 to 4 times the output. We expected the hard task to need the strong model, and it did not. So: start with the cheap model, measure, and move a task up only when it fails.');
+      else ans(r);
+    }
+    seg($('.x-s', r), [['strong', 'All strong'], ['split', 'Easy to quick, hard to strong'], ['quick', 'All quick']], '', show);
+  },
+});
