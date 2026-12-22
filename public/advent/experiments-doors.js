@@ -616,3 +616,34 @@ AdventExp.add(22, {
     seg($('.x-s', r), [['strong', 'All strong'], ['split', 'Easy to quick, hard to strong'], ['quick', 'All quick']], '', show);
   },
 });
+
+AdventExp.add(23, {
+  title: 'Three attempts, one merge',
+  lead: 'Three Wichtel each write the same sorting function on their own, on a small model. A judge script runs 25 test cases against each attempt. Every attempt fails a case or two, and not the same ones.',
+  guess: 'Can a merge of the three pass all 25 cases?',
+  html: `<div class="x-s"></div>
+<div class="x-o" style="margin-top:.6rem"></div>
+<p class="x-note">The pass counts (23, 23 and 24, merged 25) are from one of our test runs; which case numbers failed is illustrative. Every arena run we scored ended with a merge that passed all 25.</p>`,
+  init(r, { $, seg, ans }) {
+    const F = { A: [7, 21], B: [13, 21], C: [7] };
+    let mode = 0;
+    const row = (name, f) => {
+      let h = `<div class="x-lab">${name} · passes ${25 - f.length} of 25${f.length ? `, fails case ${f.join(', ')}` : ''}</div><div class="x-grid" style="grid-template-columns:repeat(25,minmax(0,1fr))">`;
+      for (let i = 1; i <= 25; i++) h += `<div class="x-c ${f.includes(i) ? 'bad' : 'good'}" style="min-height:22px" title="case ${i}"></div>`;
+      return `${h}</div>`;
+    };
+    function upd() {
+      let h = row('Attempt A', F.A) + row('Attempt B', F.B) + row('Attempt C', F.C);
+      if (mode) {
+        h += `${row('Merged: C as the base, plus the handling of case 7 from B', [])}<p class="x-score">Merged: 25 of 25</p>`;
+        ans(r, 'Yes, as long as every case is passed by at least one attempt. The merge beats each single attempt. It costs a careful read of three versions, which the arena does for you.');
+      } else {
+        h += '<p class="x-score">Best single attempt: C with 24 of 25</p>';
+        ans(r);
+      }
+      $('.x-o', r).innerHTML = h;
+    }
+    seg($('.x-s', r), [[0, 'Take the best single attempt'], [1, 'Merge them']], 0, (v) => { mode = v; upd(); });
+    upd();
+  },
+});
