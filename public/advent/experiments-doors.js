@@ -647,3 +647,32 @@ AdventExp.add(23, {
     upd();
   },
 });
+
+AdventExp.add(24, {
+  title: 'Which stage stops which defect?',
+  lead: 'The ticket is two lines: "the workshop rings a bell at 18:00 on the 24th". One prompt starts a whole line of stages that ends with working code. Untick stages and see what reaches the end.',
+  guess: 'Untick the stage you would skip first to save time, and read the table. What gets through?',
+  html: `<div class="x-lab">Stages in the line</div>
+<div class="x-q"></div>
+<p class="x-note">The stages are the ones this door's factory skill runs. The defects are examples, not findings from our runs.</p>`,
+  init(r, { matrix, ans }) {
+    matrix(r, [
+      'Grill <small>the Wichtel asks you questions about the ticket first</small>',
+      'Spec and plan <small>a short written spec and plan before code</small>',
+      'Tests first <small>tests written before the code</small>',
+      'Fresh reviewer <small>a new session reads the change cold</small>',
+      'Code checkers <small>Checkstyle, PMD, SpotBugs: tools that fail the build on findings</small>',
+    ], [
+      ['Which time zone is 18:00?', [0]],
+      ['Nobody wrote down when the 24th counts as done', [1]],
+      ['Rings every day, not only on the 24th', [1, 2]],
+      ['A method named doIt() that hides what it does', [3]],
+      ['Possible null pointer', [4]],
+      ['The same block of code pasted twice', [3, 4]],
+      ['The bell misses 18:00:00 exactly', [2]],
+    ], [0, 1, 2, 3, 4], (on) => {
+      if (on.length < 5) ans(r, 'Every stage catches something the others miss. Skip one and its defects reach the end, no matter how good the rest is.');
+      else ans(r);
+    });
+  },
+});
