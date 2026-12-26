@@ -1,0 +1,212 @@
+import Image from "next/image";
+import React from "react";
+import { FaArrowRight, FaGithub } from "react-icons/fa";
+import SectionHeading from "./SectionHeading";
+
+const GITHUB = "https://github.com/JohannesRabauer";
+const PAGES = "https://johannesrabauer.github.io";
+
+/**
+ * Age rating as listed in § 5 Abs. 1 JMStV. § 5c Abs. 3 JMStV requires a clearly
+ * visible label before a game starts, so every game needs one here.
+ */
+type AgeRating = 0 | 6 | 12 | 16 | 18;
+
+interface Game {
+  /** Repository name; also the GitHub Pages path and the image file name. */
+  slug: string;
+  name: string;
+  description: string;
+  age: AgeRating;
+  /** Main reasons for the rating, shown next to it. */
+  reasons?: string;
+}
+
+/**
+ * Only games that make no third-party request on load, use self-made or
+ * properly licensed assets and show no personal data belong in this list.
+ */
+const games: Game[] = [
+  {
+    slug: "lampmates",
+    name: "Lampmates",
+    description: "Two blobs of lava lamp wax roll, climb and melt into each other. Alone or together.",
+    age: 6,
+    reasons: "Time pressure, optional online play",
+  },
+  {
+    slug: "swapfall",
+    name: "Swapfall",
+    description: "You are a hat. Jump from head to head and let everyone hit each other.",
+    age: 6,
+    reasons: "Slapstick violence",
+  },
+  {
+    slug: "same-sheep",
+    name: "Same Sheep",
+    description: "Some of your sheep are wolves, and only their moonlit shadows give them away.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "time-loan",
+    name: "Time Loan",
+    description: "Borrow time to slow the world down, then throw your debt at the clocks.",
+    age: 6,
+    reasons: "Time pressure, cartoon violence",
+  },
+  {
+    slug: "figure-eight",
+    name: "Figure Eight",
+    description: "Skate figures on a frozen pond, then carry on upside down under the ice.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "fighter-kite",
+    name: "Fighter Kite",
+    description: "One button in a thunderstorm: charge your kite and cut the rivals' lines.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "powder-trail",
+    name: "Powder Trail",
+    description: "Lay a trail of fireworks and ride the blasts across the rooftops.",
+    age: 6,
+    reasons: "Time pressure, cartoon explosions",
+  },
+  {
+    slug: "periapsis",
+    name: "Periapsis",
+    description: "A gravity game in which one button moves a whole sky.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "lag",
+    name: "Lag",
+    description: "Steer a distant probe by radio. Every order has to fly there first.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "matador",
+    name: "Matador",
+    description: "Red is wet paint, and bulls charge whoever wears the most of it.",
+    age: 6,
+    reasons: "Time pressure, slapstick violence",
+  },
+  {
+    slug: "twang",
+    name: "Twang",
+    description: "Stretch a rubber band around pins, snap it and turn every shape into a beat.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "dibs",
+    name: "Run Guy",
+    description: "Run through eight ages, grow your number and beat the boss. Alone or in a duel.",
+    age: 12,
+    reasons: "Violence, blood (can be turned off)",
+  },
+  {
+    slug: "k-skystar-dash",
+    name: "SkyStar Dash",
+    description: "A one-button endless runner over the rooftops, collecting stars.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "k-rechen-zombie-angriff",
+    name: "Rechen-Zombie-Angriff",
+    description: "Solve sums before the zombies arrive. In German.",
+    age: 6,
+    reasons: "Time pressure, mild scares",
+  },
+  {
+    slug: "l-die-zaubertafel",
+    name: "Die Zaubertafel",
+    description: "Maths practice on a chalkboard for school years 1 to 6. In German.",
+    age: 0,
+  },
+];
+
+function GameTile({ game }: { game: Game }) {
+  const age = game.age === 0 ? "All ages" : `Ages ${game.age}+`;
+
+  return (
+    <article className="cyber-card group relative flex h-full flex-col overflow-hidden text-left focus-within:border-cyber-cyan/60">
+      <div className="relative aspect-video overflow-hidden bg-black/40">
+        <Image
+          src={`/games/${game.slug}.webp`}
+          alt=""
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+          className="object-cover transition duration-500 group-hover:scale-[1.04]"
+        />
+        <span className="absolute left-3 top-3 rounded-md border border-white/20 bg-black/90 px-2.5 py-1 text-sm font-bold text-white">
+          {age}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-5">
+        <h3 className="text-lg font-semibold leading-snug text-white">
+          <a
+            href={`${PAGES}/${game.slug}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus:outline-none after:absolute after:inset-0 after:content-['']"
+          >
+            {game.name}
+          </a>
+        </h3>
+        <p className="flex-1 text-sm leading-relaxed text-white/60">{game.description}</p>
+        <p className="text-xs leading-relaxed text-white/70">
+          {age}
+          {game.reasons ? `: ${game.reasons.toLowerCase()}` : ""} (rated by the provider)
+        </p>
+        <div className="mt-2 flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-cyber-cyan/85 transition-colors duration-200 group-hover:text-cyber-green">
+            Play in browser
+            <FaArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+          </span>
+          <a
+            href={`${GITHUB}/${game.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${game.name} source on GitHub`}
+            className="relative z-10 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-xs text-white/50 transition-colors duration-200 hover:text-cyber-green focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+          >
+            <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
+            Source
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+const ExperimentalGames: React.FC = () => {
+  return (
+    <section aria-labelledby="games-heading" className="w-full max-w-6xl px-4 pb-16 text-center">
+      <SectionHeading
+        id="games-heading"
+        kicker="// playing"
+        title="Experimental games"
+        colorClass="text-cyber-cyan"
+        dividerColor="#00f2fe"
+      />
+      <p className="mx-auto -mt-4 mb-8 max-w-2xl text-sm leading-relaxed text-white/60">
+        Small browser games, free and without ads. They are experiments, so expect rough edges.
+      </p>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {games.map((game) => (
+          <GameTile key={game.slug} game={game} />
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default ExperimentalGames;

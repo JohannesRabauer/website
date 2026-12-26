@@ -7,6 +7,7 @@ import Certifications from "./components/Certifications";
 import Publications from "./components/Publications";
 import Youtube from "./components/Youtube";
 import Projects from "./components/Projects";
+import ExperimentalGames from "./components/ExperimentalGames";
 import Talks from "./components/Talks";
 import { getHomepageJsonLd, stringifyJsonLd } from "@/lib/seo";
 
@@ -46,6 +47,10 @@ export default function Home() {
 
       <Reveal className="w-full flex justify-center" delay={0.05}>
         <Projects />
+      </Reveal>
+
+      <Reveal className="w-full flex justify-center" delay={0.05}>
+        <ExperimentalGames />
       </Reveal>
 
       <Reveal className="w-full flex justify-center" delay={0.05}>

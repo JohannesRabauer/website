@@ -4,7 +4,7 @@ export const legalContact = {
   postalCodeCity: '85368 Wang',
   country: 'Deutschland',
   email: 'johannes@rabauer.dev',
-  updatedAt: '12.10.2026',
+  updatedAt: '26.12.2026',
 };
 
 export const giscusDiscussionUrl =

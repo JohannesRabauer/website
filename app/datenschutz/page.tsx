@@ -208,7 +208,27 @@ export default function DatenschutzPage() {
         werden; danach lösche ich das Zugriffstoken und die abgerufenen Daten innerhalb von 7 Tagen.
       </p>
 
-      <h2>11. Ihre Rechte</h2>
+      <h2>11. Browserspiele</h2>
+      <p>
+        Von dieser Website aus sind eigene Browserspiele verlinkt. Sie liegen unter{' '}
+        <strong>johannesrabauer.github.io</strong> und werden ebenfalls über GitHub Pages
+        bereitgestellt; dafür gilt Abschnitt 2 entsprechend. Die Spiele verwenden keine Cookies,
+        keine Werbung und keine Webanalyse. Spielstände und Einstellungen werden nur im lokalen
+        Speicher Ihres Browsers (Local Storage) abgelegt und nicht an mich übermittelt. Sie können
+        sie jederzeit über Ihren Browser löschen.
+      </p>
+      <p>
+        Das Spiel <strong>Lampmates</strong> bietet zusätzlich ein freiwilliges Online-Spiel zu
+        zweit. Erst wenn Sie es starten, wird eine Verbindung zum Vermittlungsdienst PeerJS
+        (0.peerjs.com) und zu einem STUN-Server von Google (stun.l.google.com) aufgebaut. Dabei
+        wird Ihre IP-Adresse an diese Anbieter übermittelt. Anschließend sind beide Geräte direkt
+        miteinander verbunden, sodass auch Ihre Mitspielerin oder Ihr Mitspieler Ihre IP-Adresse
+        technisch sehen kann. Die Verarbeitung ist für das von Ihnen gewünschte Online-Spiel
+        erforderlich (Art. 6 Abs. 1 lit. b DSGVO). Eine Übermittlung in die USA kann nicht
+        ausgeschlossen werden. Ohne das Online-Spiel findet keine dieser Verbindungen statt.
+      </p>
+
+      <h2>12. Ihre Rechte</h2>
       <p>
         Sie haben im Rahmen der gesetzlichen Vorgaben das Recht auf Auskunft über die Sie
         betreffenden personenbezogenen Daten sowie auf Berichtigung, Löschung, Einschränkung der
@@ -222,7 +242,7 @@ export default function DatenschutzPage() {
         Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.
       </p>
 
-      <h2>12. Stand</h2>
+      <h2>13. Stand</h2>
       <p>Stand: {legalContact.updatedAt}</p>
     </LegalPageShell>
   );
