@@ -35,18 +35,18 @@ const games: Game[] = [
     reasons: "Time pressure, optional online play",
   },
   {
+    slug: "glimmerdeep",
+    name: "Glimmerdeep",
+    description: "An action role-playing game: leave the lantern village and fight your way into the dark.",
+    age: 12,
+    reasons: "Violence, some blood, scary scenes, optional online play",
+  },
+  {
     slug: "grand-theft-study",
     name: "Schulweg",
     description: "A retro top-down game: walk, ride and sneak to school through a small town.",
     age: 6,
     reasons: "Threats from bullies, time pressure",
-  },
-  {
-    slug: "dibs",
-    name: "Run Guy",
-    description: "Run through eight ages, grow your number and beat the boss. Alone or in a duel.",
-    age: 12,
-    reasons: "Violence, blood (can be turned off)",
   },
   {
     slug: "neon-city",
@@ -56,11 +56,11 @@ const games: Game[] = [
     reasons: "Violence, chases, optional online play with chat",
   },
   {
-    slug: "glimmerdeep",
-    name: "Glimmerdeep",
-    description: "An action role-playing game: leave the lantern village and fight your way into the dark.",
+    slug: "dibs",
+    name: "Run Guy",
+    description: "Run through eight ages, grow your number and beat the boss. Alone or in a duel.",
     age: 12,
-    reasons: "Violence, some blood, scary scenes, optional online play",
+    reasons: "Violence, blood (can be turned off)",
   },
   {
     slug: "k-multiplayer-3d-game",
