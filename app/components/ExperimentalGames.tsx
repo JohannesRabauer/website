@@ -70,6 +70,33 @@ const games: Game[] = [
     reasons: "Violence with firearms, optional online play",
   },
   {
+    slug: "k-space-work",
+    name: "Sauerstern",
+    description: "Collect parts in space, watch your air and build a home among the stars.",
+    age: 6,
+    reasons: "Time pressure, optional online play",
+  },
+  {
+    slug: "k-neon-bike-rush",
+    name: "Neon Bike Rush",
+    description: "Race a neon motorbike over 100 bumpy levels without tipping over.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "k-highway-rush",
+    name: "Highway Rush",
+    description: "Pick a car, dodge the traffic and see how far you get. In German.",
+    age: 6,
+    reasons: "Time pressure",
+  },
+  {
+    slug: "l-xmas-ping-pong",
+    name: "Nikolaus gegen Weihnachtsmann",
+    description: "Christmas table tennis against the computer or a friend. In German.",
+    age: 0,
+  },
+  {
     slug: "swapfall",
     name: "Swapfall",
     description: "You are a hat. Jump from head to head and let everyone hit each other.",
@@ -152,6 +179,18 @@ const games: Game[] = [
     description: "Solve sums before the zombies arrive. In German.",
     age: 6,
     reasons: "Time pressure, mild scares",
+  },
+  {
+    slug: "k-uhr-lernen",
+    name: "Sternenuhr",
+    description: "Learn to tell the time and build a space colony along the way. In German.",
+    age: 0,
+  },
+  {
+    slug: "learning-game-germany",
+    name: "Kluge Eule",
+    description: "A wise owl quizzes primary school children in German, maths and general studies.",
+    age: 0,
   },
   {
     slug: "l-die-zaubertafel",

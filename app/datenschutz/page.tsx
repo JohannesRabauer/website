@@ -228,9 +228,10 @@ export default function DatenschutzPage() {
         ausgeschlossen werden. Ohne das Online-Spiel findet keine dieser Verbindungen statt.
       </p>
       <p>
-        Auch <strong>Neon City</strong>, <strong>Glimmerdeep</strong> und{' '}
-        <strong>Scooter Shooter</strong> bieten ein freiwilliges Online-Spiel, Glimmerdeep
-        außerdem eine freiwillige Sicherung des Spielstands in Ihrem Google Drive. Verbindungen zu
+        Auch <strong>Neon City</strong>, <strong>Glimmerdeep</strong>,{' '}
+        <strong>Scooter Shooter</strong> und <strong>Sauerstern</strong> bieten ein freiwilliges
+        Online-Spiel, Glimmerdeep und Sauerstern außerdem eine freiwillige Sicherung des
+        Spielstands in Ihrem Google Drive. Verbindungen zu
         anderen Anbietern entstehen auch hier erst, wenn Sie diese Funktionen nutzen. Welche
         Anbieter beteiligt sind und welche Daten sie erhalten, steht in den Datenschutzhinweisen
         der Spiele:{' '}
@@ -239,7 +240,8 @@ export default function DatenschutzPage() {
         <a href="https://johannesrabauer.github.io/k-multiplayer-3d-game/privacy.html" target="_blank" rel="noopener noreferrer">
           Scooter Shooter
         </a>
-        .
+        ,{' '}
+        <a href="https://johannesrabauer.github.io/k-space-work/privacy.html" target="_blank" rel="noopener noreferrer">Sauerstern</a>.
       </p>
 
       <h2>12. Ihre Rechte</h2>
