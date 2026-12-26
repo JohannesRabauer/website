@@ -227,6 +227,20 @@ export default function DatenschutzPage() {
         erforderlich (Art. 6 Abs. 1 lit. b DSGVO). Eine Übermittlung in die USA kann nicht
         ausgeschlossen werden. Ohne das Online-Spiel findet keine dieser Verbindungen statt.
       </p>
+      <p>
+        Auch <strong>Neon City</strong>, <strong>Glimmerdeep</strong> und{' '}
+        <strong>Scooter Shooter</strong> bieten ein freiwilliges Online-Spiel, Glimmerdeep
+        außerdem eine freiwillige Sicherung des Spielstands in Ihrem Google Drive. Verbindungen zu
+        anderen Anbietern entstehen auch hier erst, wenn Sie diese Funktionen nutzen. Welche
+        Anbieter beteiligt sind und welche Daten sie erhalten, steht in den Datenschutzhinweisen
+        der Spiele:{' '}
+        <a href="https://johannesrabauer.github.io/neon-city/privacy.html" target="_blank" rel="noopener noreferrer">Neon City</a>,{' '}
+        <a href="https://johannesrabauer.github.io/glimmerdeep/privacy.html" target="_blank" rel="noopener noreferrer">Glimmerdeep</a>,{' '}
+        <a href="https://johannesrabauer.github.io/k-multiplayer-3d-game/privacy.html" target="_blank" rel="noopener noreferrer">
+          Scooter Shooter
+        </a>
+        .
+      </p>
 
       <h2>12. Ihre Rechte</h2>
       <p>

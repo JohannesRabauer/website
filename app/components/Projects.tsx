@@ -90,16 +90,6 @@ const projects: Project[] = [
     cta: "Project page",
     repo: `${GITHUB}/family-quest-board`,
   },
-  {
-    name: "Schulweg",
-    tag: "Playable prototype",
-    description:
-      "A retro top-down browser game: walk, ride and sneak to school through a small town.",
-    image: "/projects/schulweg.webp",
-    href: `${PAGES}/grand-theft-study/`,
-    cta: "Play in browser",
-    repo: `${GITHUB}/grand-theft-study`,
-  },
 ];
 
 const tagClass =
@@ -219,7 +209,7 @@ const Projects: React.FC = () => {
           href={`${GITHUB}?tab=repositories`}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex h-full min-h-[220px] flex-col items-center justify-center gap-4 rounded-[1.25rem] border border-dashed border-white/15 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-cyber-green/50 hover:bg-white/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+          className="group flex h-full min-h-[220px] flex-col md:col-span-2 items-center justify-center gap-4 rounded-[1.25rem] border border-dashed border-white/15 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-cyber-green/50 hover:bg-white/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
         >
           <FaGithub className="h-10 w-10 text-white/30 transition-colors duration-200 group-hover:text-cyber-green" aria-hidden="true" />
           <span className="text-lg font-semibold text-white">More on GitHub</span>
