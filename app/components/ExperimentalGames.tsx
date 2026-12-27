@@ -79,14 +79,14 @@ const games: Game[] = [
   {
     slug: "k-neon-bike-rush",
     name: "Neon Bike Rush",
-    description: "Race a neon motorbike over 100 bumpy levels without tipping over.",
+    description: "Flip, jump and loop a neon motorbike through 100 levels in ten different worlds.",
     age: 6,
     reasons: "Time pressure",
   },
   {
     slug: "k-highway-rush",
     name: "Highway Rush",
-    description: "Pick a car, dodge the traffic and see how far you get. In German.",
+    description: "Dodge the traffic, collect coins and fire the nitro on three 3D roads. In German.",
     age: 6,
     reasons: "Time pressure",
   },
@@ -176,26 +176,26 @@ const games: Game[] = [
   {
     slug: "k-rechen-zombie-angriff",
     name: "Rechen-Zombie-Angriff",
-    description: "Solve sums before the zombies arrive. In German.",
+    description: "Hungry zombies want your muffins. Solve their sums and stop them with water balloons. In German.",
     age: 6,
     reasons: "Time pressure, mild scares",
   },
   {
     slug: "k-uhr-lernen",
     name: "Sternenuhr",
-    description: "Learn to tell the time and build a space colony along the way. In German.",
+    description: "Set, read and say the time, and build a living space colony along the way. In German.",
     age: 0,
   },
   {
     slug: "learning-game-germany",
     name: "Kluge Eule",
-    description: "A wise owl quizzes primary school children in German, maths and general studies.",
+    description: "Explore a map with a wise owl: German, maths and general studies for primary school. In German and English.",
     age: 0,
   },
   {
     slug: "l-die-zaubertafel",
     name: "Die Zaubertafel",
-    description: "Maths practice on a chalkboard for school years 1 to 6. In German.",
+    description: "Write your answer in chalk and the magic board reads it. Maths for school years 1 to 6. In German.",
     age: 0,
   },
 ];
