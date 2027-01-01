@@ -1,6 +1,6 @@
 import Image from "next/image";
 import React from "react";
-import { FaArrowRight, FaGithub } from "react-icons/fa";
+import { FaArrowRight, FaChevronDown, FaGithub } from "react-icons/fa";
 import SectionHeading from "./SectionHeading";
 
 const GITHUB = "https://github.com/JohannesRabauer";
@@ -20,6 +20,10 @@ interface Game {
   age: AgeRating;
   /** Main reasons for the rating, shown next to it. */
   reasons?: string;
+  /** Only part of the game is playable here. */
+  demo?: boolean;
+  /** The repository is not public, so there is no source link. */
+  privateSource?: boolean;
 }
 
 /**
@@ -30,83 +34,85 @@ const games: Game[] = [
   {
     slug: "lampmates",
     name: "Lampmates",
-    description: "Two blobs of lava lamp wax roll, climb and melt into each other. Alone or together.",
+    description: "Two blobs of lava lamp wax roll, climb and melt into each other. Free demo with the first of six worlds, alone or together.",
     age: 6,
     reasons: "Time pressure, optional online play",
+    demo: true,
+    privateSource: true,
   },
   {
     slug: "glimmerdeep",
     name: "Glimmerdeep",
-    description: "An action role-playing game: leave the lantern village and fight your way into the dark.",
+    description: "A grim action role-playing game with dry humour. Pick one of seven classes and bring back the stolen flames.",
     age: 12,
     reasons: "Violence, some blood, scary scenes, optional online play",
   },
   {
     slug: "grand-theft-study",
     name: "Schulweg",
-    description: "A retro top-down game: walk, ride and sneak to school through a small town.",
+    description: "A retro top-down game: walk, ride and sneak to school through a small German town. Solo or in split screen.",
     age: 6,
     reasons: "Threats from bullies, time pressure",
   },
   {
     slug: "neon-city",
     name: "Neon City",
-    description: "An open 3D beach city in the year 4000. Drive, fly and cause chaos, alone or with friends.",
+    description: "An open 3D city in the year 4000. Race, run your own shop and knock down buildings, alone or with up to 20 players.",
     age: 12,
     reasons: "Violence, chases, optional online play with chat",
   },
   {
     slug: "dibs",
     name: "Run Guy",
-    description: "Run through eight ages, grow your number and beat the boss. Alone or in a duel.",
+    description: "Run from the Stone Age to the future, grow your number and beat the boss. Alone or as two on one device.",
     age: 12,
     reasons: "Violence, blood (can be turned off)",
   },
   {
     slug: "k-multiplayer-3d-game",
     name: "Scooter Shooter",
-    description: "A blocky 3D arena shooter with cars you design yourself. Against bots or friends.",
+    description: "A blocky 3D arena shooter with cars you design yourself. Against bots or with up to eight players.",
     age: 12,
     reasons: "Violence with firearms, optional online play",
   },
   {
     slug: "k-space-work",
     name: "Sauerstern",
-    description: "Collect parts in space, watch your air and build a home among the stars.",
+    description: "Collect parts in space, watch your air and build a station among the stars. Alone or with up to four players.",
     age: 6,
     reasons: "Time pressure, optional online play",
   },
   {
     slug: "k-neon-bike-rush",
     name: "Neon Bike Rush",
-    description: "Race a neon motorbike over 100 bumpy levels without tipping over.",
+    description: "Ride a motorbike through ten neon worlds with 100 levels. Land flips, collect gems and upgrade your bike.",
     age: 6,
     reasons: "Time pressure",
   },
   {
     slug: "k-highway-rush",
     name: "Highway Rush",
-    description: "Pick a car, dodge the traffic and see how far you get. In German.",
+    description: "Dodge the traffic, grab coins and fire the nitro. Nine cars and three tracks. In German.",
     age: 6,
     reasons: "Time pressure",
   },
   {
     slug: "l-xmas-ping-pong",
     name: "Nikolaus gegen Weihnachtsmann",
-    description: "Christmas table tennis against the computer or a friend. In German.",
+    description: "Christmas table tennis against the computer or a friend. First to five points wins. In German.",
     age: 0,
   },
   {
     slug: "swapfall",
     name: "Swapfall",
-    description: "You are a hat. Jump from head to head and let everyone hit each other.",
+    description: "Turn-based tactics in which you are a hat. Jump from head to head and let everyone hit each other.",
     age: 6,
     reasons: "Slapstick violence",
   },
   {
     slug: "same-sheep",
     name: "Same Sheep",
-    description: "Some of your sheep are wolves, and only their moonlit shadows give them away.",
+    description: "Some of your sheep are wolves, and only their moonlit shadows give them away. Herd them into the pit.",
     age: 6,
     reasons: "Time pressure",
   },
@@ -127,7 +133,7 @@ const games: Game[] = [
   {
     slug: "fighter-kite",
     name: "Fighter Kite",
-    description: "One button in a thunderstorm: charge your kite and cut the rivals' lines.",
+    description: "One button in a thunderstorm: charge your kite in the clouds and cut the rivals' lines.",
     age: 6,
     reasons: "Time pressure",
   },
@@ -141,21 +147,21 @@ const games: Game[] = [
   {
     slug: "periapsis",
     name: "Periapsis",
-    description: "A gravity game in which one button moves a whole sky.",
+    description: "A gravity game with one button: catch comets, turn them into moons and feed them to the star.",
     age: 6,
     reasons: "Time pressure",
   },
   {
     slug: "lag",
     name: "Lag",
-    description: "Steer a distant probe by radio. Every order has to fly there first.",
+    description: "Steer a distant probe by radio and bring home crystals. Every order has to fly there first.",
     age: 6,
     reasons: "Time pressure",
   },
   {
     slug: "matador",
     name: "Matador",
-    description: "Red is wet paint, and bulls charge whoever wears the most of it.",
+    description: "Red is wet paint, and bulls charge whoever wears the most of it. Let them crash into each other.",
     age: 6,
     reasons: "Time pressure, slapstick violence",
   },
@@ -176,29 +182,32 @@ const games: Game[] = [
   {
     slug: "k-rechen-zombie-angriff",
     name: "Rechen-Zombie-Angriff",
-    description: "Solve sums before the zombies arrive. In German.",
+    description: "Solve sums and throw water bombs before the zombies reach your muffins. School years 1 to 4, in German.",
     age: 6,
     reasons: "Time pressure, mild scares",
   },
   {
     slug: "k-uhr-lernen",
     name: "Sternenuhr",
-    description: "Learn to tell the time and build a space colony along the way. In German.",
+    description: "Learn to tell the time on six planets and build a space colony along the way. In German.",
     age: 0,
   },
   {
     slug: "learning-game-germany",
     name: "Kluge Eule",
-    description: "A wise owl quizzes primary school children in German, maths and general studies.",
+    description: "An adventure map with quizzes in German, maths and science for school years 1 to 4. In German or English.",
     age: 0,
   },
   {
     slug: "l-die-zaubertafel",
     name: "Die Zaubertafel",
-    description: "Maths practice on a chalkboard for school years 1 to 6. In German.",
+    description: "Maths for school years 1 to 6. Write the answer in chalk and the board reads it. In German.",
     age: 0,
   },
 ];
+
+/** The first games are always visible, the rest is behind the expander. */
+const FEATURED = 8;
 
 function GameTile({ game }: { game: Game }) {
   const age = game.age === 0 ? "All ages" : `Ages ${game.age}+`;
@@ -216,6 +225,11 @@ function GameTile({ game }: { game: Game }) {
         <span className="absolute left-3 top-3 rounded-md border border-white/20 bg-black/90 px-2.5 py-1 text-sm font-bold text-white">
           {age}
         </span>
+        {game.demo && (
+          <span className="absolute right-3 top-3 rounded-md border border-cyber-cyan/60 bg-black/90 px-2.5 py-1 text-sm font-bold text-cyber-cyan">
+            Demo
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
         <h3 className="text-lg font-semibold leading-snug text-white">
@@ -235,22 +249,34 @@ function GameTile({ game }: { game: Game }) {
         </p>
         <div className="mt-2 flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-cyber-cyan/85 transition-colors duration-200 group-hover:text-cyber-green">
-            Play in browser
+            {game.demo ? "Play the demo" : "Play in browser"}
             <FaArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
           </span>
-          <a
-            href={`${GITHUB}/${game.slug}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${game.name} source on GitHub`}
-            className="relative z-10 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-xs text-white/50 transition-colors duration-200 hover:text-cyber-green focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
-          >
-            <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
-            Source
-          </a>
+          {!game.privateSource && (
+            <a
+              href={`${GITHUB}/${game.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${game.name} source on GitHub`}
+              className="relative z-10 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-xs text-white/50 transition-colors duration-200 hover:text-cyber-green focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+            >
+              <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
+              Source
+            </a>
+          )}
         </div>
       </div>
     </article>
+  );
+}
+
+function GameGrid({ games }: { games: Game[] }) {
+  return (
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {games.map((game) => (
+        <GameTile key={game.slug} game={game} />
+      ))}
+    </div>
   );
 }
 
@@ -267,11 +293,17 @@ const ExperimentalGames: React.FC = () => {
       <p className="mx-auto -mt-4 mb-8 max-w-2xl text-sm leading-relaxed text-white/60">
         Small browser games, free and without ads. They are experiments, so expect rough edges.
       </p>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {games.map((game) => (
-          <GameTile key={game.slug} game={game} />
-        ))}
-      </div>
+      <GameGrid games={games.slice(0, FEATURED)} />
+      <details className="group/more mt-8">
+        <summary className="mx-auto inline-flex cursor-pointer list-none items-center gap-2 rounded-lg border border-cyber-cyan/40 px-5 py-2.5 font-mono text-sm text-cyber-cyan transition-colors duration-200 hover:border-cyber-green hover:text-cyber-green focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan [&::-webkit-details-marker]:hidden">
+          <span className="group-open/more:hidden">Show {games.length - FEATURED} more games</span>
+          <span className="hidden group-open/more:inline">Show fewer games</span>
+          <FaChevronDown className="h-3 w-3 transition-transform duration-200 group-open/more:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="mt-8">
+          <GameGrid games={games.slice(FEATURED)} />
+        </div>
+      </details>
     </section>
   );
 };
