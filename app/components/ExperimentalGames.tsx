@@ -85,14 +85,14 @@ const games: Game[] = [
   {
     slug: "k-neon-bike-rush",
     name: "Neon Bike Rush",
-    description: "Ride a motorbike through ten neon worlds with 100 levels. Land flips, collect gems and upgrade your bike.",
+    description: "Flip, jump and loop a neon motorbike through 100 levels in ten different worlds.",
     age: 6,
     reasons: "Time pressure",
   },
   {
     slug: "k-highway-rush",
     name: "Highway Rush",
-    description: "Dodge the traffic, grab coins and fire the nitro. Nine cars and three tracks. In German.",
+    description: "Dodge the traffic, collect coins and fire the nitro on three 3D roads. In German.",
     age: 6,
     reasons: "Time pressure",
   },
@@ -182,26 +182,26 @@ const games: Game[] = [
   {
     slug: "k-rechen-zombie-angriff",
     name: "Rechen-Zombie-Angriff",
-    description: "Solve sums and throw water bombs before the zombies reach your muffins. School years 1 to 4, in German.",
+    description: "Hungry zombies want your muffins. Solve their sums and stop them with water balloons. In German.",
     age: 6,
     reasons: "Time pressure, mild scares",
   },
   {
     slug: "k-uhr-lernen",
     name: "Sternenuhr",
-    description: "Learn to tell the time on six planets and build a space colony along the way. In German.",
+    description: "Set, read and say the time, and build a living space colony along the way. In German.",
     age: 0,
   },
   {
     slug: "learning-game-germany",
     name: "Kluge Eule",
-    description: "An adventure map with quizzes in German, maths and science for school years 1 to 4. In German or English.",
+    description: "Explore a map with a wise owl: German, maths and general studies for primary school. In German and English.",
     age: 0,
   },
   {
     slug: "l-die-zaubertafel",
     name: "Die Zaubertafel",
-    description: "Maths for school years 1 to 6. Write the answer in chalk and the board reads it. In German.",
+    description: "Write your answer in chalk and the magic board reads it. Maths for school years 1 to 6. In German.",
     age: 0,
   },
 ];
