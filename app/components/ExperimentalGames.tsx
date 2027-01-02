@@ -32,6 +32,15 @@ interface Game {
  */
 const games: Game[] = [
   {
+    slug: "missing-mythos-demo",
+    name: "Missing Mythos",
+    description: "A first-person adventure in a hand-inked Greek myth: defend a sanctuary of Zeus when the dead rise. Free demo of the prologue, for computers.",
+    age: 12,
+    reasons: "Fights against skeletons and spirits, scary scenes",
+    demo: true,
+    privateSource: true,
+  },
+  {
     slug: "lampmates",
     name: "Lampmates",
     description: "Two blobs of lava lamp wax roll, climb and melt into each other. Free demo with the first of six worlds, alone or together.",

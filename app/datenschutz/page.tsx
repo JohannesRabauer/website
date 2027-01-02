@@ -214,7 +214,7 @@ export default function DatenschutzPage() {
         <strong>johannesrabauer.github.io</strong> und werden ebenfalls über GitHub Pages
         bereitgestellt; dafür gilt Abschnitt 2 entsprechend. Die Spiele verwenden keine Cookies,
         keine Werbung und keine Webanalyse. Spielstände und Einstellungen werden nur im lokalen
-        Speicher Ihres Browsers (Local Storage) abgelegt und nicht an mich übermittelt. Sie können
+        Speicher Ihres Browsers (Local Storage oder IndexedDB) abgelegt und nicht an mich übermittelt. Sie können
         sie jederzeit über Ihren Browser löschen.
       </p>
       <p>
