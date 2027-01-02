@@ -1,7 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { ReactNode } from "react";
-import Script from "next/script";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 
 const spaceGrotesk = Space_Grotesk({
@@ -18,6 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 import FloatingSiteControls from "./components/FloatingSiteControls";
 import SiteFooter from "./components/SiteFooter";
+import VisitCounter from "./components/VisitCounter";
 import { BLOG_SITE_URL } from "@/lib/blog-i18n";
 import {
   PERSON_BANNER_PATH,
@@ -107,11 +107,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <FloatingSiteControls />
         <div className="flex-1">{children}</div>
         <SiteFooter />
-        <Script
-          data-goatcounter="https://rabauer.goatcounter.com/count"
-          src="//gc.zgo.at/count.js"
-          strategy="afterInteractive"
-        />
+        <VisitCounter />
       </body>
     </html>
   );

@@ -125,8 +125,35 @@ export default function DatenschutzPage() {
 
       <h2>8. Cookies und Reichweitenmessung</h2>
       <p>
-        Diese Website verwendet selbst keine Cookies zu Analyse-, Tracking- oder Marketingzwecken
-        und setzt keine Webanalyse-Tools ein.
+        Diese Website verwendet selbst keine Cookies zu Analyse-, Tracking- oder Marketingzwecken.
+      </p>
+      <p>
+        Um zu sehen, wie oft die einzelnen Seiten besucht werden, nutze ich den Zähldienst{' '}
+        <strong>GoatCounter</strong> (goatcounter.com). Betreiber ist Martin Tournoij, Irland; die
+        Daten liegen nach seinen Angaben auf Servern der Hetzner Online GmbH in Finnland und
+        Deutschland. Beim Aufruf einer Seite lädt Ihr Browser
+        dafür ein unsichtbares, 1×1 Pixel großes Bild von rabauer.goatcounter.com. Dabei werden
+        Ihre IP-Adresse, Kennung (User-Agent) und Sprache Ihres Browsers, der Zeitpunkt und die Adresse der
+        aufgerufenen Seite übermittelt. Auf Ihrem Gerät wird dafür nichts gespeichert und nichts
+        ausgelesen.
+      </p>
+      <p>
+        Nach Angaben des Anbieters werden IP-Adresse und User-Agent nur bis zu 8 Stunden im
+        Arbeitsspeicher gehalten, um mehrfache Aufrufe als einen Besuch zu zählen, und nicht
+        dauerhaft gespeichert. Gespeichert werden nur zusammengefasste Zahlen, zum Beispiel Aufrufe
+        pro Seite, Browser, Betriebssystem, Sprache und Land. Rückschlüsse auf einzelne Personen kann ich daraus nicht ziehen.
+        Mehr dazu steht in der{' '}
+        <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">
+          Datenschutzerklärung von GoatCounter
+        </a>
+        .
+      </p>
+      <p>
+        Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes
+        Interesse besteht darin, zu erfahren, welche Inhalte gelesen werden. Sie können dieser
+        Verarbeitung aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen;
+        eine E-Mail an mich genügt. Sie können das Zählen auch selbst verhindern, indem Sie
+        goatcounter.com in Ihrem Browser blockieren.
       </p>
       <p>
         Wenn Sie eingebettete YouTube-Videos in Blogbeiträgen oder die Kommentarfunktion mit

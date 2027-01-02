@@ -215,8 +215,15 @@ const games: Game[] = [
   },
 ];
 
-/** The first games are always visible, the rest is behind the expander. */
+/** The first games for everyone are always visible, the rest is behind the expander. */
 const FEATURED = 8;
+
+/**
+ * Games from 12 on are kept apart from the ones for children: § 5 Abs. 5 JMStV
+ * allows them without further barriers only if they are offered separately.
+ */
+const openGames = games.filter((game) => game.age < 12);
+const olderGames = games.filter((game) => game.age >= 12);
 
 function GameTile({ game }: { game: Game }) {
   const age = game.age === 0 ? "All ages" : `Ages ${game.age}+`;
@@ -302,17 +309,26 @@ const ExperimentalGames: React.FC = () => {
       <p className="mx-auto -mt-4 mb-8 max-w-2xl text-sm leading-relaxed text-white/60">
         Small browser games, free and without ads. They are experiments, so expect rough edges.
       </p>
-      <GameGrid games={games.slice(0, FEATURED)} />
+      <GameGrid games={openGames.slice(0, FEATURED)} />
       <details className="group/more mt-8">
         <summary className="mx-auto inline-flex cursor-pointer list-none items-center gap-2 rounded-lg border border-cyber-cyan/40 px-5 py-2.5 font-mono text-sm text-cyber-cyan transition-colors duration-200 hover:border-cyber-green hover:text-cyber-green focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan [&::-webkit-details-marker]:hidden">
-          <span className="group-open/more:hidden">Show {games.length - FEATURED} more games</span>
+          <span className="group-open/more:hidden">Show {openGames.length - FEATURED} more games</span>
           <span className="hidden group-open/more:inline">Show fewer games</span>
           <FaChevronDown className="h-3 w-3 transition-transform duration-200 group-open/more:rotate-180" aria-hidden="true" />
         </summary>
         <div className="mt-8">
-          <GameGrid games={games.slice(FEATURED)} />
+          <GameGrid games={openGames.slice(FEATURED)} />
         </div>
       </details>
+      <div role="group" aria-labelledby="games-12-heading" className="mt-16 border-t border-white/10 pt-12">
+        <h3 id="games-12-heading" className="text-2xl font-semibold text-white">
+          Games for ages 12 and up
+        </h3>
+        <p className="mx-auto mb-8 mt-3 max-w-2xl text-sm leading-relaxed text-white/60">
+          With fights or scary scenes. Not for younger children.
+        </p>
+        <GameGrid games={olderGames} />
+      </div>
     </section>
   );
 };
